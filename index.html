@@ -77,6 +77,19 @@ section h2{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 10px;color
 .project h3{margin:0 0 4px;color:var(--navy);font-size:21px;letter-spacing:-.3px}
 .project .meta{color:var(--muted);font-size:14px;margin:0 0 12px}
 .project p{margin:0 0 14px;color:#33475c;font-size:15.5px}
+.case{border:1px solid var(--line);border-radius:16px;background:#fff;padding:28px;margin-bottom:18px}
+.case h3{margin:0 0 6px;color:var(--navy);font-size:21px;letter-spacing:-.3px}
+.case-row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.case-row:first-of-type{border-top:0;margin-top:8px}
+.case-row b{color:var(--navy);font-size:14px;padding-top:2px}
+.case-row p{margin:0;color:#33475c;font-size:15.5px}
+.client-line{margin:16px 0 0;color:var(--muted);font-size:14px}
+.client-line b{color:var(--navy)}
+.more-list{border-top:1px solid var(--line);margin-top:8px}
+.more-item{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.more-item h4{margin:0 0 2px;color:var(--navy);font-size:16.5px}
+.more-item .who{color:var(--muted);font-size:13.5px}
+.more-item p{margin:0;color:#33475c;font-size:15px}
 .pill-row{display:flex;gap:8px;flex-wrap:wrap}
 .pill{background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;color:#33475c}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
@@ -99,7 +112,7 @@ footer{background:#071a2e;color:#8fa3bd;padding:36px 0 40px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fff}
 .note{font-size:13.5px;color:var(--muted)}
-@media(max-width:680px){.nav{position:relative}.menu-toggle{display:block}.nav nav{display:none}.nav.open nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--navy);padding:10px 24px 18px;gap:2px;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 12px 24px rgba(7,26,46,.35)}.nav.open nav a{padding:11px 12px;font-size:16px}.nav.open nav a.cta-top{margin-top:8px;text-align:center}section{padding:56px 0}.hero{padding-top:60px}.contact-box{padding:32px 24px}}
+@media(max-width:680px){.nav{position:relative}.menu-toggle{display:block}.nav nav{display:none}.nav.open nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--navy);padding:10px 24px 18px;gap:2px;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 12px 24px rgba(7,26,46,.35)}.nav.open nav a{padding:11px 12px;font-size:16px}.nav.open nav a.cta-top{margin-top:8px;text-align:center}section{padding:56px 0}.hero{padding-top:60px}.contact-box{padding:32px 24px}.case-row,.more-item{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
@@ -191,14 +204,35 @@ footer b{color:#fff}
     <div class="wrap">
       <p class="kicker">Selected work</p>
       <h2>Work we&rsquo;ve delivered</h2>
-      <p class="section-intro">Enterprise systems, integrations, and cloud platforms, built to production standards for clients in aviation, government, healthcare, and energy.</p>
-      <div class="org"><h3>Aviation integrations &amp; flight booking</h3><p class="meta">Satcom Direct · Aviation</p><p>Third-party interfaces, system integrations, automations, and flight booking — including the Boeing ForeFlight API integration through Azure API Management.</p></div>
-      <div class="org"><h3>Campaign finance &amp; disclosure platform</h3><p class="meta">California Secretary of State · Government</p><p>A campaign finance and disclosure system on Azure (Angular, Node.js, WebAPI, SQL Server), with ADFS single sign-on, designed to federal and state standards.</p></div>
-      <div class="org"><h3>Cloud migration for a complex services system</h3><p class="meta">DXC Technology · Denti-Cal</p><p>Upgrade of a complex services system to the Azure cloud, Power BI proofs of concept, and an internet-facing application with a payment gateway.</p></div>
-      <div class="org"><h3>Device management &amp; compliance tooling</h3><p class="meta">Intel Corporation · Technology</p><p>An online tool for third-party device management that became the model across Intel product groups — plus FCC compliance process management, a Digital Health Guide, and IP management systems.</p></div>
-      <div class="org"><h3>Enterprise search across unstructured data</h3><p class="meta">Hewlett Packard · Enterprise software</p><p>Autonomy IDOL enterprise search across law firms, healthcare, financial, and IT clients, aggregating terabytes of unstructured data.</p></div>
-      <div class="org"><h3>Patient communications, billing &amp; claims</h3><p class="meta">Vision Service Plan · Healthcare</p><p>A suite of tools for patient communications, billing, claims, inventory, and business analysis.</p></div>
-      <div class="org"><h3>SharePoint solutions &amp; reporting</h3><p class="meta">Sacramento Municipal Utility District · California Department of Health Services · Public sector</p><p>SharePoint solutions, workflows, and reporting — including HIPAA-regulated work for the Department of Health Services.</p></div>
+      <p class="section-intro">Three engagements in full — the problem the client brought us, what we built, and what it does today — then the rest of the client roster.</p>
+      <div class="case">
+        <h3>Flight booking, integrated with ForeFlight</h3>
+        <div class="case-row"><b>The problem</b><p>An aviation team needed its third-party systems, automations, and flight booking to run through one secure, governed integration layer.</p></div>
+        <div class="case-row"><b>What we built</b><p>Third-party interfaces, system integrations, and automations delivered through Azure API Management — including the Boeing ForeFlight API integration — with flight booking built in.</p></div>
+        <div class="case-row"><b>The result</b><p>Booking and integrations run through one managed API layer, delivered to production standards.</p></div>
+        <p class="client-line">Client — <b>Satcom Direct</b> · Aviation</p>
+      </div>
+      <div class="case">
+        <h3>Campaign finance disclosure, built to state standards</h3>
+        <div class="case-row"><b>The problem</b><p>A state agency needed campaign finance and disclosure handled to federal and state standards, with single sign-on for its users.</p></div>
+        <div class="case-row"><b>What we built</b><p>A campaign finance and disclosure system on Azure — Angular, Node.js, WebAPI, SQL Server — with ADFS single sign-on.</p></div>
+        <div class="case-row"><b>The result</b><p>A disclosure system designed to federal and state standards, running on Azure.</p></div>
+        <p class="client-line">Client — <b>California Secretary of State</b> · Government</p>
+      </div>
+      <div class="case">
+        <h3>A complex services system, moved to Azure</h3>
+        <div class="case-row"><b>The problem</b><p>A healthcare services system needed to move to the Azure cloud, with an internet-facing application and a payment gateway.</p></div>
+        <div class="case-row"><b>What we built</b><p>The Azure cloud migration, Power BI proofs of concept, and an internet-facing application with a payment gateway.</p></div>
+        <div class="case-row"><b>The result</b><p>The services system runs on Azure, with public access and payments in place.</p></div>
+        <p class="client-line">Client — <b>DXC Technology · Denti-Cal</b> · Healthcare</p>
+      </div>
+      <h3 style="margin:28px 0 4px;color:var(--navy);font-size:19px">More client work</h3>
+      <div class="more-list">
+        <div class="more-item"><div><h4>Device management &amp; compliance tooling</h4><span class="who">Intel Corporation · Technology</span></div><p>An online tool for third-party device management that became the model across Intel product groups — plus FCC compliance process management, a Digital Health Guide, and IP management systems.</p></div>
+        <div class="more-item"><div><h4>Enterprise search across unstructured data</h4><span class="who">Hewlett Packard · Enterprise software</span></div><p>Autonomy IDOL enterprise search across law firms, healthcare, financial, and IT clients, aggregating terabytes of unstructured data.</p></div>
+        <div class="more-item"><div><h4>Patient communications, billing &amp; claims</h4><span class="who">Vision Service Plan · Healthcare</span></div><p>A suite of tools for patient communications, billing, claims, inventory, and business analysis.</p></div>
+        <div class="more-item"><div><h4>SharePoint solutions &amp; reporting</h4><span class="who">Sacramento Municipal Utility District · California Department of Health Services · Public sector</span></div><p>SharePoint solutions, workflows, and reporting — including HIPAA-regulated work for the Department of Health Services.</p></div>
+      </div>
       <p class="note">Technologies we build with</p>
       <div class="pill-row" style="margin-top:16px">
         <span class="pill">Azure</span><span class="pill">AWS</span><span class="pill">C# / .NET</span><span class="pill">ASP.NET WebAPI</span><span class="pill">Angular</span><span class="pill">Next.js</span><span class="pill">Node.js</span><span class="pill">SQL Server</span><span class="pill">Python</span><span class="pill">Power BI</span><span class="pill">Azure API Management</span><span class="pill">Azure AD / ADFS</span><span class="pill">OAuth 2.0 / OpenID Connect</span>

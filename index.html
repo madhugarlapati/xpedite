@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xpedite Systems Inc — Enterprise Software, Cloud, Data &amp; AI | We build products for clients</title>
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<meta name="description" content="Xpedite Systems Inc builds enterprise-grade software products for clients — custom platforms, dashboards, integrations, cloud modernization, and AI-enabled features — led by Madhu Garlapati, Solutions Architect with 20+ years in enterprise, government, healthcare, and aviation.">
+<style>
+:root{--navy:#0a2540;--navy2:#0f355e;--blue:#2563eb;--blue-d:#1d4ed8;--sky:#38bdf8;--ink:#0f1e33;--muted:#52657d;--line:#dbe3ee;--bg:#ffffff;--bg2:#f4f7fb;--card:#ffffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-d);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:3px solid var(--blue)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1160px;margin:0 auto;padding:14px 24px}
+.logo{display:flex;align-items:center;gap:14px;color:#fff}
+.logo:hover{text-decoration:none}
+.mark{width:56px;height:56px;flex:0 0 56px}
+.logo b{font-size:27px;letter-spacing:1.2px;line-height:1;display:block;color:#fff}
+.logo small{display:block;font-size:12px;letter-spacing:5.2px;color:#7dd3fc;font-weight:800;margin-top:4px}
+.nav nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.nav nav a{color:#dbe7f3;font-size:15px;font-weight:600;padding:8px 12px;border-radius:7px}
+.nav nav a:hover{color:#fff;text-decoration:none;background:rgba(255,255,255,.12)}
+.cta-top{background:var(--blue);color:#fff !important;font-weight:700;padding:10px 18px !important}
+.cta-top:hover{background:var(--blue-d)}
+.hero{background:linear-gradient(180deg,#0a2540 0%,#0d3358 58%,#0e3a5e 100%);color:#fff;padding:84px 0 0}
+.hero h1{font-size:clamp(36px,6.4vw,62px);line-height:1.05;margin:0 0 18px;letter-spacing:-1.4px;max-width:860px}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero p.lede{font-size:clamp(17px,2.6vw,21px);color:#d7e3f2;max-width:760px;margin:0 0 10px}
+.hero p.sub{color:#9fb3c8;max-width:760px;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 24px;border-radius:9px;font-weight:700;font-size:15.5px}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-d);text-decoration:none}
+.btn-ghost{border:1.5px solid #7fb3e8;color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden;margin:44px 0 0}
+.stat{background:rgba(10,37,64,.72);padding:22px 24px}
+.stat b{display:block;color:#fff;font-size:30px;line-height:1.1;letter-spacing:-.5px}
+.stat span{color:#b8c7dd;font-size:14px}
+.hero-logos{padding:28px 0 30px;border-top:1px solid rgba(255,255,255,.14);margin-top:44px}
+.hero-logos p{margin:0 0 14px;color:#9fb3c8;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+.logos{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.logos span{color:#dbe7f3;font-weight:700;font-size:16px;letter-spacing:.2px;opacity:.92}
+.hero-img{width:100%;height:340px;object-fit:cover;border-radius:16px;margin-top:36px;display:block;border:1px solid rgba(255,255,255,.22)}
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.ind-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ind-card img{width:100%;height:190px;object-fit:cover;display:block}
+.ind-card div{padding:20px 22px}
+.ind-card h3{margin:0 0 6px;color:var(--navy);font-size:19px}
+.ind-card p{margin:0;color:var(--muted);font-size:15px}
+.ind-card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--blue-d);background:#e8effe;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+section{padding:76px 0}
+section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 10px;color:var(--navy);letter-spacing:-.8px}
+.kicker{color:var(--blue-d);font-weight:800;text-transform:uppercase;letter-spacing:1.6px;font-size:12px;margin:0 0 10px}
+.section-intro{color:var(--muted);max-width:760px;margin:0 0 36px;font-size:17.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 1px 2px rgba(15,30,51,.04)}
+.card:hover{border-color:#b9c8dd}
+.card .num{font-size:13px;font-weight:800;color:var(--blue-d);letter-spacing:1.4px}
+.card h3{margin:10px 0 8px;font-size:20px;color:var(--navy);letter-spacing:-.3px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--blue-d);background:#e8effe;border-radius:999px;padding:4px 11px;margin-top:16px}
+.org{border:1px solid var(--line);border-radius:16px;background:#fff;padding:26px 28px;margin-bottom:16px}
+.org h3{margin:0;color:var(--navy);font-size:20px}
+.org .meta{color:var(--muted);font-size:14px;margin:4px 0 10px}
+.org p{margin:0;color:#33475c;font-size:15.5px}
+.project{border:1px solid var(--line);border-radius:16px;background:#fff;padding:28px;margin-bottom:18px}
+.project h3{margin:0 0 4px;color:var(--navy);font-size:21px;letter-spacing:-.3px}
+.project .meta{color:var(--muted);font-size:14px;margin:0 0 12px}
+.project p{margin:0 0 14px;color:#33475c;font-size:15.5px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;color:#33475c}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.step-n{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:14px}
+.step h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.placeholder{border:2px dashed #2563eb;border-radius:16px;background:#eff6ff;padding:28px}
+.placeholder h3{margin:0 0 8px;color:var(--navy)}
+.placeholder p{margin:0;color:#33475c;font-size:15.5px}
+.contact-box{background:var(--navy);color:#fff;border-radius:20px;padding:44px 40px}
+.contact-box h2{color:#fff;margin:0 0 10px}
+.contact-box p{color:#cbd5e1;margin:0 0 24px;max-width:680px;font-size:17px}
+.contact-box a{color:#7dd3fc}
+.contact-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
+.contact-lines div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:16px 18px}
+.contact-lines b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#9fb3c8;margin-bottom:5px}
+.contact-lines span{font-size:16.5px}
+footer{background:#071a2e;color:#8fa3bd;padding:36px 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+.note{font-size:13.5px;color:var(--muted)}
+@media(max-width:680px){.nav nav{display:none}section{padding:56px 0}.hero{padding-top:60px}.contact-box{padding:32px 24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="Xpedite Systems Inc — home"><svg class="mark" viewBox="0 0 56 56" role="img" aria-label="Xpedite Systems logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="56" height="56" rx="12" fill="url(#lg)"/><path d="M15 14 L28 28 L15 42" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 14 L28 28 L41 42" fill="none" stroke="#0a2540" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><circle cx="28" cy="28" r="3.4" fill="#fff"/></svg><span><b>XPEDITE</b><small>SYSTEMS INC.</small></span></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#products">Products</a>
+      <a href="#clients">Clients</a>
+      <a href="#process">Process</a>
+      <a class="cta-top" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>We build enterprise-grade products <em>for clients.</em></h1>
+      <p class="lede">Custom platforms, dashboards, and integrations — designed, built, secured, and supported to production standards. No slideware. Working software, delivered by architects who have shipped it before.</p>
+      <p class="sub">Led by Madhu Garlapati, Solutions Architect with 20+ years in enterprise, government, healthcare, and aviation.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-ghost" href="#products">See products we&rsquo;ve built</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>20+ years</b><span>Enterprise software &amp; architecture</span></div>
+        <div class="stat"><b>8</b><span>Organizations delivered for</span></div>
+        <div class="stat"><b>3</b><span>Products in active development</span></div>
+        <div class="stat"><b>4</b><span>Professional certifications</span></div>
+      </div>
+      <img class="hero-img" src="images/team.jpg" alt="A product team working together around laptops">
+      <div class="hero-logos">
+        <p>Organizations we&rsquo;ve delivered for</p>
+        <div class="logos"><span>Satcom Direct</span><span>California Secretary of State</span><span>DXC Technology</span><span>Intel</span><span>Hewlett Packard</span><span>VSP</span><span>SMUD</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <p class="kicker">Capabilities</p>
+      <h2>What Xpedite builds</h2>
+      <p class="section-intro">Every engagement starts with the business problem, not the technology. We evaluate build-vs.-buy honestly, design to your enterprise standards, and stay through launch and support.</p>
+      <div class="grid">
+        <div class="card"><span class="num">01</span><h3>Custom Products &amp; Platforms</h3><p>End-to-end product builds — .NET / Angular / Next.js, SQL Server, and cloud hosting — from discovery and architecture through production readiness, backup, and monitoring.</p><span class="tag">Product development</span></div>
+        <div class="card"><span class="num">02</span><h3>Dashboards &amp; Data Visualization</h3><p>Control charts, expected-move tables, and portfolio views your team can read in seconds and act on — phone-first, with data quality and spec limits built in, not bolted on.</p><span class="tag">Data visualization</span></div>
+        <div class="card"><span class="num">03</span><h3>APIs &amp; Systems Integration</h3><p>REST / WebAPI, Azure API Management, and third-party integrations with secure partner APIs — conditional policies, client-certificate authentication, and rate limits. ETL with Azure Data Factory.</p><span class="tag">Integration</span></div>
+        <div class="card"><span class="num">04</span><h3>Cloud &amp; Modernization</h3><p>Azure and AWS migration and modernization, hybrid design, and disaster recovery — so the system you launch is the system you can still run in three years.</p><span class="tag">Azure · AWS</span></div>
+        <div class="card"><span class="num">05</span><h3>Security, Identity &amp; Compliance</h3><p>Azure AD / ADFS, OAuth 2.0 / OpenID Connect, Okta, and Auth0; OWASP remediation, SonarQube / Veracode / Qualys analysis, encryption in transit and at rest, and compliance to PCI-DSS, HIPAA, NIST 800-53, FIPS, FedRAMP, and California SAM-5300.</p><span class="tag">Security &amp; compliance</span></div>
+        <div class="card"><span class="num">06</span><h3>AI-Enabled Product Features</h3><p>RAG over your own data and agent features inside a real app — Azure OpenAI called server-side, key never in the browser — evaluated for security, privacy, data governance, scalability, and support before we ship it.</p><span class="tag">Applied AI</span></div>
+      </div>
+      <p class="note" style="margin-top:24px">Engagements: fixed-scope product build · architecture review &amp; advisory · ongoing product development. Scope and pricing are agreed after a discovery call — no rates are quoted on this site.</p>
+    </div>
+  </section>
+
+  <section id="industries">
+    <div class="wrap">
+      <p class="kicker">Industries we serve</p>
+      <h2>Built for the industries that can&rsquo;t afford downtime</h2>
+      <p class="section-intro">Regulated, operational, and safety-critical work — where compliance, reliability, and data you can trust are part of the product, not an afterthought.</p>
+      <div class="ind-grid">
+        <div class="ind-card"><img src="images/aerospace.jpg" alt="Engineer in a safety vest beside an aircraft in a hangar"><div><span class="tag">Aerospace &amp; Aviation</span><h3>Aerospace</h3><p>Aviation integrations and flight systems — including the Boeing ForeFlight API integration for Satcom Direct, delivered through Azure API Management.</p></div></div>
+        <div class="ind-card"><img src="images/manufacturing.jpg" alt="Blue robotic arm on an automated plant assembly line"><div><span class="tag">Manufacturing</span><h3>Manufacturing</h3><p>Plant and QC data made usable — control-chart dashboards for construction-materials testing, built for LASTRADA Partners, with spec limits and out-of-spec flags.</p></div></div>
+        <div class="ind-card"><img src="images/healthcare.jpg" alt="Stethoscope beside a laptop"><div><span class="tag">Healthcare</span><h3>Healthcare</h3><p>HIPAA-regulated systems — patient communications, billing, and claims tools for VSP, and remote patient management work at Intel Digital Health.</p></div></div>
+        <div class="ind-card"><img src="images/government.jpg" alt="United States Capitol building"><div><span class="tag">Government</span><h3>Government</h3><p>Public-sector systems to federal and state standards — campaign finance and disclosure for the California Secretary of State, and SharePoint work for the California Department of Health Services and SMUD.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="alt">
+    <div class="wrap">
+      <p class="kicker">Products</p>
+      <h2>Products we&rsquo;ve built</h2>
+      <p class="section-intro">Real, working products — not mockups. The first is client work in progress; the others are products in active development.</p>
+      <div class="project">
+        <h3>Custom QC control-chart dashboards — for LASTRADA Partners</h3>
+        <p class="meta">Construction-materials testing · Recharts / Next.js · In progress</p>
+        <p>Professional control charts for asphalt QC data — mean line, spec limits, out-of-spec flags, and JMF-change markers — built from mock data first, then the LASTRADA Web API, so a plant QC team can read a chart in seconds and act on it.</p>
+        <a href="https://garlapati.tailbeac1d.ts.net/recharts-demo-client">See the live air-voids demo →</a>
+      </div>
+      <div class="project">
+        <h3>Expected Moves — options expected-move tables</h3>
+        <p class="meta">Product in development · Daily / weekly / monthly bands</p>
+        <p>Expected-move bands from ATM option straddles, with period-end reads and tested support and resistance — presented as clean daily, weekly, and monthly tables.</p>
+      </div>
+      <div class="project">
+        <h3>Applied AI — RAG &amp; agent features in Next.js</h3>
+        <p class="meta">In development · Azure OpenAI</p>
+        <p>An AI layer inside real apps: an API route that calls Azure OpenAI server-side, RAG over the client&rsquo;s own data, and a market-brief agent with tool-calling and an eval harness.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients">
+    <div class="wrap">
+      <p class="kicker">Clients</p>
+      <h2>Organizations we&rsquo;ve delivered for</h2>
+      <p class="section-intro">The organizations below are from Madhu&rsquo;s career — the roles and dates are shown so you can see the context. They are organizations he has delivered systems for, in consulting, contract, and employed roles.</p>
+      <div class="org"><h3>Satcom Direct</h3><p class="meta">Software Solution Integration Consultant · Apr 2020 – Present</p><p>Third-party interfaces, system integrations, automations, and flight booking — including the Boeing ForeFlight API integration through Azure API Management.</p></div>
+      <div class="org"><h3>California Secretary of State</h3><p class="meta">Technical Lead · Jun 2018 – Present</p><p>Campaign finance and disclosure system (Angular, Node.js, WebAPI, SQL Server on Azure), with ADFS / single sign-on and design to federal and state standards.</p></div>
+      <div class="org"><h3>DXC Technology — Denti-Cal</h3><p class="meta">Senior Solution Architect · Apr 2016 – Sep 2017</p><p>Upgrade of a complex services system to Azure cloud, Power BI proofs of concept, and an internet-facing application with a payment gateway.</p></div>
+      <div class="org"><h3>Intel Corporation</h3><p class="meta">Product Owner / Senior Software Development Engineer, 2014–2016 · .NET Solution Architect, 2010–2012</p><p>Online tool for third-party device management that became the model across Intel product groups, FCC compliance process management, Digital Health Guide, and IP management systems.</p></div>
+      <div class="org"><h3>Hewlett Packard</h3><p class="meta">Solution Architect — Multiple Client Implementations · Jul 2013 – Apr 2015</p><p>Autonomy IDOL enterprise search across law firms, healthcare, financial, and IT clients, aggregating terabytes of unstructured data.</p></div>
+      <div class="org"><h3>Vision Service Plan (VSP)</h3><p class="meta">System Architect — Vision Insurance · Mar 2012 – Jul 2013</p><p>Suite of tools for patient communications, billing, claims, inventory, and business analysis.</p></div>
+      <div class="org"><h3>Sacramento Municipal Utility District (SMUD) · California Department of Health Services</h3><p class="meta">Senior Consultant, 2008–2009 · SharePoint Solutions Consultant, 2006–2008</p><p>SharePoint solutions, workflows, and reporting — including HIPAA-regulated work for the Department of Health Services.</p></div>
+      <p class="note">Certifications: AWS Certified Solutions Architect — Associate · Microsoft Certified Solutions Developer (since 2005) · Microsoft Professional Program in Data Science · PMP.</p>
+      <div class="pill-row" style="margin-top:16px">
+        <span class="pill">Azure</span><span class="pill">AWS</span><span class="pill">C# / .NET</span><span class="pill">ASP.NET WebAPI</span><span class="pill">Angular</span><span class="pill">Next.js</span><span class="pill">Node.js</span><span class="pill">SQL Server</span><span class="pill">Python</span><span class="pill">Power BI</span><span class="pill">Azure API Management</span><span class="pill">Azure AD / ADFS</span><span class="pill">OAuth 2.0 / OpenID Connect</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="alt">
+    <div class="wrap">
+      <p class="kicker">Client feedback</p>
+      <h2>What clients say</h2>
+      <div class="placeholder">
+        <h3>Real quotes go here — none added yet</h3>
+        <p>No testimonials are published on this site yet. When a client gives permission to quote them, their exact words, name, and organization will be added here. If you are a past client and are happy to be quoted, please get in touch — we will only publish what you approve, word for word.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <p class="kicker">How we work</p>
+      <h2>From problem to production</h2>
+      <p class="section-intro">A disciplined, enterprise delivery process — with working software at every stage, not just at the end.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><h3>Discover</h3><p>Business problem, users, data, constraints, and vendors — documented, with build-vs.-buy and trade-offs stated plainly.</p></div>
+        <div class="step"><div class="step-n">2</div><h3>Design</h3><p>Architecture diagrams, data flows, integration designs, and nonfunctional requirements your team can build to.</p></div>
+        <div class="step"><div class="step-n">3</div><h3>Build &amp; secure</h3><p>Working software in small, reviewable steps, with secure coding, code analysis, and peer review throughout.</p></div>
+        <div class="step"><div class="step-n">4</div><h3>Launch &amp; support</h3><p>Backup and disaster recovery, monitoring, release management, and support — so launch day is not the risky day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <p class="kicker" style="color:#7dd3fc">Contact</p>
+        <h2>Have a product to build?</h2>
+        <p>Tell us the problem, who uses it, and what good looks like. We&rsquo;ll reply with honest next steps — including whether a smaller fix, an off-the-shelf tool, or a different approach would serve you better than a custom build.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="mailto:madhugarlapati@gmail.com">Email Xpedite Systems</a>
+        </div>
+        <div class="contact-lines">
+          <div><b>Email</b><span><a href="mailto:madhugarlapati@gmail.com">madhugarlapati@gmail.com</a></span></div>
+          <div><b>Phone</b><span><a href="tel:+19162809686">916-280-9686</a></span></div>
+          <div><b>Location</b><span>Folsom, CA 95630</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><b>Xpedite Systems Inc</b><br>Enterprise Software · Cloud · Data &amp; AI<br>Folsom, CA 95630</div>
+    <div>© 2026 Xpedite Systems Inc<br>Led by Madhu Garlapati, Solutions Architect<br><span style="font-size:12px">Photography: Unsplash stock imagery, used for illustration. Client names are shown as text, not trademark logos.</span></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -126,7 +126,7 @@ footer b{color:#fff}
       <a href="#products">Products</a>
       <a href="#selected-work">Selected work</a>
       <a href="#process">Process</a>
-      <a href="https://auth.xpsysinc.com/login">Login</a>
+      <a id="nav-login" href="https://auth.xpsysinc.com/login">Login</a>
       <a class="cta-top" href="#contact">Start a project</a>
     </nav>
   </div>
@@ -284,6 +284,32 @@ footer b{color:#fff}
   nav.addEventListener('click',function(e){
     if(e.target.closest('a')){bar.classList.remove('open');btn.setAttribute('aria-expanded','false');}
   });
+})();
+</script>
+
+<script>
+// Shared login: ask auth who is logged in (httpOnly cookie on
+// .xpsysinc.com). Logged in -> Admin/Welcome + Logout instead of Login.
+(function(){
+  var link=document.getElementById('nav-login');
+  if(!link) return;
+  fetch('https://auth.xpsysinc.com/api/auth/session',{credentials:'include'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){
+      if(!d||!d.authenticated) return;
+      link.textContent=d.is_admin?'Admin':'My account';
+      link.href=d.is_admin?'https://auth.xpsysinc.com/admin':'https://auth.xpsysinc.com/welcome';
+      var out=document.createElement('a');
+      out.href='#'; out.textContent='Logout';
+      out.addEventListener('click',function(e){
+        e.preventDefault();
+        fetch('https://auth.xpsysinc.com/api/auth/logout',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}'})
+          .then(function(){location.reload();})
+          .catch(function(){location.reload();});
+      });
+      link.parentNode.insertBefore(out,link.nextSibling);
+    })
+    .catch(function(){});
 })();
 </script>
 </body>

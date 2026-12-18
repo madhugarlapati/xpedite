@@ -146,7 +146,6 @@ footer b{color:#fff}
       <a href="#selected-work">Selected work</a>
       <a href="#process">Process</a>
       <a id="nav-login" href="https://auth.xpsysinc.com/login">Login</a>
-      <a id="nav-register" href="https://auth.xpsysinc.com/register">Create account</a>
       <button class="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
       <a class="cta-top" href="#contact">Start a project</a>
     </nav>
@@ -325,8 +324,6 @@ footer b{color:#fff}
     .then(function(r){return r.ok?r.json():null;})
     .then(function(d){
       if(!d||!d.authenticated) return;
-      var reg=document.getElementById('nav-register');
-      if(reg) reg.remove();
       link.textContent=d.is_admin?'Admin':'My account';
       link.href=d.is_admin?'https://auth.xpsysinc.com/admin':'https://auth.xpsysinc.com/welcome';
       var out=document.createElement('a');

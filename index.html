@@ -13,16 +13,18 @@
 (function(){try{var p=localStorage.getItem('xpedite-theme');if(!p){var m=document.cookie.match(/(?:^|; )xpedite-theme=([^;]*)/);p=m?decodeURIComponent(m[1]):null;}if(p!=='light'&&p!=='dark')p='system';var d=p==='dark'||(p==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var e=document.documentElement;e.dataset.theme=d?'dark':'light';e.dataset.themePref=p;e.style.colorScheme=d?'dark':'light';}catch(_){}})();
 </script>
 <style>
-:root{color-scheme:light;--navy:#0a2540;--navy2:#0f355e;--blue:#2563eb;--blue-d:#1d4ed8;--sky:#38bdf8;--ink:#0f1e33;--muted:#52657d;--line:#dbe3ee;--bg:#ffffff;--bg2:#f4f7fb;--card:#ffffff;--heading:#0a2540;--body2:#33475c;--tagbg:#e8effe;--pillbg:#eef2f7}
-/* Dark variant of the home palette: navy surfaces, sky accents. */
-:root[data-theme="dark"]{color-scheme:dark;--blue:#3b82f6;--blue-d:#7dd3fc;--ink:#e8eef7;--muted:#9fb3c8;--line:#1e3a5c;--bg:#071a2e;--bg2:#0a2540;--card:#0a2540;--heading:#e8eef7;--body2:#c3d2e4;--tagbg:#0f355e;--pillbg:#0f355e}
+/* Pure C terminal home (Madhu Dec 22, 2026): dark terminal surfaces
+   throughout, hero and every section. Inherently dark in both theme
+   settings; Dark goes one shade deeper so the toggle still reads. */
+:root{color-scheme:dark;--navy:#050f1d;--navy2:#0b2a4a;--blue:#38bdf8;--blue-d:#7dd3fc;--sky:#38bdf8;--ink:#e2e8f0;--muted:#a8bdd2;--line:#1e4a6e;--bg:#050f1d;--bg2:#07182e;--card:#0a2138;--heading:#ffffff;--body2:#cbd5e1;--tagbg:#0b2a4a;--pillbg:#0b2a4a;--mono:ui-monospace,Menlo,Consolas,"SF Mono",monospace;--green:#4ade80;--amber:#facc15;--red:#f87171}
+:root[data-theme="dark"]{color-scheme:dark;--navy:#030a14;--blue:#38bdf8;--blue-d:#7dd3fc;--ink:#e2e8f0;--muted:#9fb3c8;--line:#16405f;--bg:#030a14;--bg2:#050f1d;--card:#07182e;--heading:#ffffff;--body2:#c3d2e4;--tagbg:#0a2138;--pillbg:#0a2138}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--blue-d);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:3px solid var(--blue)}
+header{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1160px;margin:0 auto;padding:14px 24px}
 .logo{display:flex;align-items:center;gap:14px;color:#fff}
 .logo:hover{text-decoration:none}
@@ -32,22 +34,22 @@ header{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:3px
 .nav nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
 .nav nav a{color:#dbe7f3;font-size:15px;font-weight:600;padding:8px 12px;border-radius:7px}
 .nav nav a:hover{color:#fff;text-decoration:none;background:rgba(255,255,255,.12)}
-.cta-top{background:var(--blue);color:#fff !important;font-weight:700;padding:10px 18px !important}
-.cta-top:hover{background:var(--blue-d)}
+.cta-top{background:var(--blue);color:#062033 !important;font-weight:800;padding:10px 18px !important}
+.cta-top:hover{background:#7dd3fc}
 .menu-toggle{display:none;background:transparent;border:1.5px solid rgba(255,255,255,.45);border-radius:8px;padding:10px 11px;cursor:pointer;flex:0 0 auto}
 .menu-toggle span{display:block;width:22px;height:2px;background:#fff;margin:5px 0;border-radius:1px}
 .menu-toggle span:first-child{margin-top:0}
 .menu-toggle span:last-child{margin-bottom:0}
-.hero{background:linear-gradient(180deg,#0a2540 0%,#0d3358 58%,#0e3a5e 100%);color:#fff;padding:84px 0 0}
+.hero{background:linear-gradient(180deg,var(--bg) 0%,#07182e 58%,#0a2138 100%);color:#fff;padding:84px 0 0;border-bottom:1px solid var(--line)}
 .hero h1{font-size:clamp(36px,6.4vw,62px);line-height:1.05;margin:0 0 18px;letter-spacing:-1.4px;max-width:860px}
 .hero h1 em{font-style:normal;color:var(--sky)}
 .hero p.lede{font-size:clamp(17px,2.6vw,21px);color:#d7e3f2;max-width:760px;margin:0 0 10px}
 .hero p.sub{color:#9fb3c8;max-width:760px;margin:0 0 30px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:14px 24px;border-radius:9px;font-weight:700;font-size:15.5px}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:var(--blue-d);text-decoration:none}
-.btn-ghost{border:1.5px solid #7fb3e8;color:#fff}
+.btn-primary{background:var(--blue);color:#062033;font-weight:800}
+.btn-primary:hover{background:#7dd3fc;text-decoration:none}
+.btn-ghost{border:1.5px solid var(--sky);color:#bae6fd}
 .btn-ghost:hover{background:rgba(255,255,255,.08);text-decoration:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden;margin:44px 0 0}
 .stat{background:rgba(10,37,64,.72);padding:22px 24px}
@@ -148,6 +150,29 @@ footer b{color:#fff}
 .theme-switch button.on{background:var(--blue);color:#fff}
 @media(max-width:680px){.settings-panel{left:0;right:0;border-radius:0}.nav.open nav .settings-toggle{padding:11px 12px;font-size:16px;text-align:left}}
 @media(max-width:680px){.nav{position:relative}.menu-toggle{display:block}.nav nav{display:none}.nav.open nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--navy);padding:10px 24px 18px;gap:2px;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 12px 24px rgba(7,26,46,.35)}.nav.open nav a{padding:11px 12px;font-size:16px}.nav.open nav a.cta-top{margin-top:8px;text-align:center}section{padding:56px 0}.hero{padding-top:60px}.contact-box{padding:32px 24px}.case-row,.more-item{grid-template-columns:1fr;gap:4px}}
+/* Pure C: terminal motifs in every section (Dec 22, 2026). */
+::selection{background:#0e4a73;color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.kicker{font-family:var(--mono);color:var(--sky);letter-spacing:.18em}
+.kicker::before{content:"> ";color:var(--green)}
+.card,.org,.project,.case,.step,.ind-card{background:linear-gradient(180deg,#0a2138,#07182e);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(125,211,252,.12),0 14px 34px rgba(0,0,0,.35)}
+.card:hover,.ind-card:hover{border-color:var(--sky)}
+.card .num{font-family:var(--mono);color:var(--green)}
+.card .tag,.ind-card .tag{font-family:var(--mono);color:#7dd3fc;border:1px solid var(--line)}
+.org .meta,.project .meta,.more-item .who{font-family:var(--mono);font-size:13px;color:#7dd3fc}
+.case-row{border-top-color:var(--line)}
+.more-list{border-top-color:var(--line)}
+.more-item{border-bottom-color:var(--line)}
+.pill{font-family:var(--mono);font-size:12.5px}
+.step-n{background:#0b2a4a;color:var(--sky);border:1px solid var(--line);font-family:var(--mono)}
+.placeholder{border-color:var(--sky);background:#07182e}
+.contact-box{background:linear-gradient(160deg,#0b2a4a,#07182e);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(125,211,252,.15),0 20px 44px rgba(0,0,0,.4)}
+.contact-lines b{font-family:var(--mono);color:#7dd3fc}
+.ind-card img{filter:saturate(.8) brightness(.88)}
+footer{background:#030a14;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px}
+footer a{color:#7dd3fc}
+.avatar-btn{background:var(--sky);color:#062033}
+.theme-switch button.on{background:var(--sky);color:#062033}
 </style>
 </head>
 <body>

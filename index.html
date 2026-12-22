@@ -17,7 +17,7 @@
    (white surfaces, navy ink; terminal + contact stay dark accents),
    Dark is the full terminal navy. Madhu Dec 22: Light/Dark barely
    differed when Light was navy too — never again. */
-:root{color-scheme:light;--navy:#0b2a4a;--navy2:#0b2a4a;--blue:#0284c7;--blue-d:#0369a1;--sky:#0284c7;--ink:#1e293b;--muted:#52657a;--line:#d3e0ee;--bg:#f7fafc;--bg2:#eef4fa;--card:#ffffff;--heading:#0a2540;--body2:#334155;--tagbg:#e0f2fe;--pillbg:#ffffff;--mono:ui-monospace,Menlo,Consolas,"SF Mono",monospace;--green:#16a34a;--amber:#b45309;--red:#dc2626}
+:root{--nav-max:1160px;--nav-pad:24px;color-scheme:light;--navy:#0b2a4a;--navy2:#0b2a4a;--blue:#0284c7;--blue-d:#0369a1;--sky:#0284c7;--ink:#1e293b;--muted:#52657a;--line:#d3e0ee;--bg:#f7fafc;--bg2:#eef4fa;--card:#ffffff;--heading:#0a2540;--body2:#334155;--tagbg:#e0f2fe;--pillbg:#ffffff;--mono:ui-monospace,Menlo,Consolas,"SF Mono",monospace;--green:#16a34a;--amber:#b45309;--red:#dc2626}
 :root[data-theme="dark"]{color-scheme:dark;--navy:#030a14;--navy2:#0b2a4a;--blue:#38bdf8;--blue-d:#7dd3fc;--sky:#38bdf8;--ink:#e2e8f0;--muted:#9fb3c8;--line:#16405f;--bg:#030a14;--bg2:#050f1d;--card:#07182e;--heading:#ffffff;--body2:#c3d2e4;--tagbg:#0a2138;--pillbg:#0a2138;--green:#4ade80;--amber:#facc15;--red:#f87171}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -26,7 +26,7 @@ a{color:var(--blue-d);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1160px;margin:0 auto;padding:14px 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:var(--nav-max);margin:0 auto;padding:14px var(--nav-pad)}
 .logo{display:flex;align-items:center;gap:14px;color:#fff}
 .logo:hover{text-decoration:none}
 .mark{width:56px;height:56px;flex:0 0 56px}
@@ -133,7 +133,7 @@ footer b{color:#fff}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:#dbe7f3;cursor:pointer;font-family:inherit}
 .icon-btn:hover{color:#fff;background:rgba(255,255,255,.12)}
 .avatar-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:4px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
-.avatar-panel{position:absolute;top:100%;right:24px;min-width:260px;background:var(--navy);border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.4);padding:14px 18px;z-index:21;display:none;color:#dbe7f3}
+.avatar-panel{position:absolute;top:100%;right:max(var(--nav-pad),calc((100% - var(--nav-max))/2 + var(--nav-pad)));min-width:260px;background:var(--navy);border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.4);padding:14px 18px;z-index:21;display:none;color:#dbe7f3}
 .avatar-panel.open{display:block}
 .avatar-panel .panel-link{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#dbe7f3;font-size:15px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;font-family:inherit}
 .avatar-panel .panel-link:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -141,7 +141,7 @@ footer b{color:#fff}
 .avatar-email{margin:0 0 8px;color:#9fb3c8;font-size:14px;overflow-wrap:anywhere}
 .settings-toggle{background:transparent;border:0;color:#dbe7f3;font-size:15px;font-weight:600;padding:8px 12px;border-radius:7px;cursor:pointer;font-family:inherit}
 .settings-toggle:hover{color:#fff;background:rgba(255,255,255,.12)}
-.settings-panel{position:absolute;top:100%;right:24px;min-width:280px;background:var(--navy);border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.4);padding:14px 18px;z-index:21;display:none}
+.settings-panel{position:absolute;top:100%;right:max(var(--nav-pad),calc((100% - var(--nav-max))/2 + var(--nav-pad)));min-width:280px;background:var(--navy);border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.4);padding:14px 18px;z-index:21;display:none}
 .settings-panel.open{display:block}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0}
 .setting-label{color:#dbe7f3;font-size:15px;font-weight:600}
@@ -205,10 +205,12 @@ footer a{color:#7dd3fc}
 :root[data-theme="light"] .theme-switch button.on{background:var(--sky);color:#fff}
 /* Wide desktop full-bleed span (Madhu Dec 22, 2026, CloudNine
    comparison): bands already span edge to edge; content was
-   capped at 1160px leaving huge margins on wide monitors.
-   Fluid gutter + 1680px cap; text measures stay capped. */
+   capped leaving huge margins on wide monitors. Madhu:
+   full-bleed end to end — no cap, 48px gutters, text
+   measures stay capped for readability. */
 @media(min-width:1440px){
-.wrap,.nav{max-width:1680px;padding-left:48px;padding-right:48px}
+:root{--nav-max:100%;--nav-pad:48px}
+.wrap,.nav{max-width:none;padding-left:48px;padding-right:48px}
 .hero{padding-top:104px}
 .hero h1{font-size:72px;max-width:980px}
 .hero p.lede{font-size:22px;max-width:840px}
@@ -230,7 +232,7 @@ footer{padding:48px 0}
     <nav id="site-nav">
       <a href="#services">AppSec Services</a>
       <a href="#trust">Trust</a>
-      <a href="#products">Products</a>
+      <a href="#appsec-tools">AppSec Tools</a>
       <a href="#selected-work">Selected work</a>
       <a href="#process">Process</a>
       <a id="nav-login" href="https://auth.xpsysinc.com/login">Login</a>
@@ -308,20 +310,18 @@ footer{padding:48px 0}
     </div>
   </section>
 
-  <section id="products" class="alt">
+  <section id="appsec-tools" class="alt">
     <div class="wrap">
-      <p class="kicker">Products</p>
-      <h2>Products we&rsquo;ve built</h2>
-      <p class="section-intro">Working products, not mockups — products in active development.</p>
-      <div class="project">
-        <h3>Expected Moves — options expected-move tables</h3>
-        <p class="meta">Product in development · Daily / weekly / monthly bands</p>
-        <p>Expected-move bands from ATM option straddles, with period-end reads and tested support and resistance — presented as clean daily, weekly, and monthly tables.</p>
-      </div>
-      <div class="project">
-        <h3>Applied AI — RAG &amp; agent features in Next.js</h3>
-        <p class="meta">In development · Azure OpenAI</p>
-        <p>An AI layer inside real apps: an API route that calls Azure OpenAI server-side, RAG over the client&rsquo;s own data, and a market-brief agent with tool-calling and an eval harness.</p>
+      <p class="kicker">AppSec Tools</p>
+      <h2>Tools we build and use in engagements</h2>
+      <p class="section-intro">Not a product showcase — the working tooling behind our AppSec delivery, run in your repo and CI with your authorization.</p>
+      <div class="grid">
+        <div class="card"><span class="num">01</span><h3>Findings triage pipeline</h3><p>Scanner and pentest output deduplicated, false positives removed, every finding ranked by exploitability, impact and fix effort.</p><span class="tag">Triage</span></div>
+        <div class="card"><span class="num">02</span><h3>CI security gates</h3><p>SAST, dependency (SCA) and secrets scanning wired into CI — Semgrep, npm audit and Gitleaks — failing closed before merge.</p><span class="tag">SAST · SCA · Secrets</span></div>
+        <div class="card"><span class="num">03</span><h3>DAST &amp; API testing</h3><p>Dynamic testing of running apps and APIs: authentication, object-level authorization, rate limits and data exposure.</p><span class="tag">DAST</span></div>
+        <div class="card"><span class="num">04</span><h3>Client intake &amp; scope</h3><p>Structured intake questionnaire and written rules of engagement — systems, access and authorization agreed before any testing.</p><span class="tag">Scope</span></div>
+        <div class="card"><span class="num">05</span><h3>Evidence &amp; retest tracker</h3><p>Every finding carries reproduction, impact and fix; closure only after retest, with evidence your auditors can follow.</p><span class="tag">Closure</span></div>
+        <div class="card"><span class="num">06</span><h3>Standards mapping</h3><p>Findings and controls mapped to OWASP ASVS / Top 10, NIST SSDF and 800-53, California SAM 5300 — alignment stated honestly, never claimed as certification.</p><span class="tag">OWASP · NIST · SAM 5300</span></div>
       </div>
     </div>
   </section>
@@ -389,7 +389,6 @@ footer{padding:48px 0}
         <div class="card"><h3>Evidence with every finding</h3><p>Reproduction, impact, practical fix.</p></div>
         <div class="card"><h3>Your data stays yours</h3><p>Agreed handling, retention and deletion.</p></div>
         <div class="card"><h3>Plain language</h3><p>Executives get risk, developers get exact fixes.</p></div>
-        <div class="card"><h3>No invented proof</h3><p>No borrowed logos, metrics or testimonials.</p></div>
       </div>
     </div>
   </section>

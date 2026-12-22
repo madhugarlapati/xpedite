@@ -13,11 +13,12 @@
 (function(){try{var p=localStorage.getItem('xpedite-theme');if(!p){var m=document.cookie.match(/(?:^|; )xpedite-theme=([^;]*)/);p=m?decodeURIComponent(m[1]):null;}if(p!=='light'&&p!=='dark')p='system';var d=p==='dark'||(p==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var e=document.documentElement;e.dataset.theme=d?'dark':'light';e.dataset.themePref=p;e.style.colorScheme=d?'dark':'light';}catch(_){}})();
 </script>
 <style>
-/* Pure C terminal home (Madhu Dec 22, 2026): dark terminal surfaces
-   throughout, hero and every section. Inherently dark in both theme
-   settings; Dark goes one shade deeper so the toggle still reads. */
-:root{color-scheme:dark;--navy:#050f1d;--navy2:#0b2a4a;--blue:#38bdf8;--blue-d:#7dd3fc;--sky:#38bdf8;--ink:#e2e8f0;--muted:#a8bdd2;--line:#1e4a6e;--bg:#050f1d;--bg2:#07182e;--card:#0a2138;--heading:#ffffff;--body2:#cbd5e1;--tagbg:#0b2a4a;--pillbg:#0b2a4a;--mono:ui-monospace,Menlo,Consolas,"SF Mono",monospace;--green:#4ade80;--amber:#facc15;--red:#f87171}
-:root[data-theme="dark"]{color-scheme:dark;--navy:#030a14;--blue:#38bdf8;--blue-d:#7dd3fc;--ink:#e2e8f0;--muted:#9fb3c8;--line:#16405f;--bg:#030a14;--bg2:#050f1d;--card:#07182e;--heading:#ffffff;--body2:#c3d2e4;--tagbg:#0a2138;--pillbg:#0a2138}
+/* Pure C terminal home (Madhu Dec 22, 2026). Light is truly light
+   (white surfaces, navy ink; terminal + contact stay dark accents),
+   Dark is the full terminal navy. Madhu Dec 22: Light/Dark barely
+   differed when Light was navy too — never again. */
+:root{color-scheme:light;--navy:#0b2a4a;--navy2:#0b2a4a;--blue:#0284c7;--blue-d:#0369a1;--sky:#0284c7;--ink:#1e293b;--muted:#52657a;--line:#d3e0ee;--bg:#f7fafc;--bg2:#eef4fa;--card:#ffffff;--heading:#0a2540;--body2:#334155;--tagbg:#e0f2fe;--pillbg:#ffffff;--mono:ui-monospace,Menlo,Consolas,"SF Mono",monospace;--green:#16a34a;--amber:#b45309;--red:#dc2626}
+:root[data-theme="dark"]{color-scheme:dark;--navy:#030a14;--navy2:#0b2a4a;--blue:#38bdf8;--blue-d:#7dd3fc;--sky:#38bdf8;--ink:#e2e8f0;--muted:#9fb3c8;--line:#16405f;--bg:#030a14;--bg2:#050f1d;--card:#07182e;--heading:#ffffff;--body2:#c3d2e4;--tagbg:#0a2138;--pillbg:#0a2138;--green:#4ade80;--amber:#facc15;--red:#f87171}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
@@ -173,6 +174,52 @@ footer{background:#030a14;border-top:1px solid var(--line);font-family:var(--mon
 footer a{color:#7dd3fc}
 .avatar-btn{background:var(--sky);color:#062033}
 .theme-switch button.on{background:var(--sky);color:#062033}
+/* Light theme: truly light surfaces (Dec 22, 2026). Navy header,
+   terminal and contact box stay as dark accents only. */
+:root[data-theme="light"] ::selection{background:#bae6fd;color:#0a2540}
+:root[data-theme="light"] .hero{background:linear-gradient(180deg,#ffffff 0%,#e0f2fe 100%);color:var(--heading)}
+:root[data-theme="light"] .hero p.lede{color:#334155}
+:root[data-theme="light"] .hero p.sub{color:var(--muted)}
+:root[data-theme="light"] .btn-primary,:root[data-theme="light"] .cta-top{background:var(--blue);color:#fff !important}
+:root[data-theme="light"] .btn-primary:hover,:root[data-theme="light"] .cta-top:hover{background:#0369a1}
+:root[data-theme="light"] .btn-ghost{border-color:var(--blue);color:var(--blue-d)}
+:root[data-theme="light"] .btn-ghost:hover{background:rgba(2,132,199,.08)}
+:root[data-theme="light"] .hero-pills .pill{border-color:var(--line);color:var(--muted)}
+:root[data-theme="light"] .stats{background:var(--line);border-color:var(--line)}
+:root[data-theme="light"] .stat{background:#ffffff}
+:root[data-theme="light"] .stat b{color:var(--heading)}
+:root[data-theme="light"] .stat span{color:var(--muted)}
+:root[data-theme="light"] .hero-logos{border-top-color:var(--line)}
+:root[data-theme="light"] .hero-logos p{color:var(--muted)}
+:root[data-theme="light"] .logos span{color:#334155}
+:root[data-theme="light"] .card,:root[data-theme="light"] .org,:root[data-theme="light"] .project,:root[data-theme="light"] .case,:root[data-theme="light"] .step,:root[data-theme="light"] .ind-card{background:linear-gradient(180deg,#ffffff,#f7fafc);box-shadow:0 1px 2px rgba(15,30,51,.06),0 10px 28px rgba(15,30,51,.06)}
+:root[data-theme="light"] .card .tag,:root[data-theme="light"] .ind-card .tag{color:var(--blue-d)}
+:root[data-theme="light"] .org .meta,:root[data-theme="light"] .project .meta,:root[data-theme="light"] .more-item .who{color:var(--blue-d)}
+:root[data-theme="light"] .step-n{background:var(--navy);color:#fff}
+:root[data-theme="light"] .placeholder{background:#ffffff}
+:root[data-theme="light"] .ind-card img{filter:none}
+:root[data-theme="light"] footer{background:#eef4fa;color:var(--muted)}
+:root[data-theme="light"] footer b{color:var(--heading)}
+:root[data-theme="light"] footer a{color:var(--blue-d)}
+:root[data-theme="light"] .avatar-btn{background:var(--blue);color:#fff}
+:root[data-theme="light"] .theme-switch button.on{background:var(--sky);color:#fff}
+/* Wide desktop full-bleed span (Madhu Dec 22, 2026, CloudNine
+   comparison): bands already span edge to edge; content was
+   capped at 1160px leaving huge margins on wide monitors.
+   Fluid gutter + 1680px cap; text measures stay capped. */
+@media(min-width:1440px){
+.wrap,.nav{max-width:1680px;padding-left:48px;padding-right:48px}
+.hero{padding-top:104px}
+.hero h1{font-size:72px;max-width:980px}
+.hero p.lede{font-size:22px;max-width:840px}
+.hero-grid{gap:56px;padding-bottom:80px}
+.hero-img{height:460px}
+section{padding:96px 0}
+section h2{font-size:44px}
+.grid,.ind-grid,.steps{gap:24px}
+.contact-box{padding:56px 52px}
+footer{padding:48px 0}
+}
 </style>
 </head>
 <body>
@@ -187,7 +234,6 @@ footer a{color:#7dd3fc}
       <a href="#selected-work">Selected work</a>
       <a href="#process">Process</a>
       <a id="nav-login" href="https://auth.xpsysinc.com/login">Login</a>
-      <a id="nav-expected-moves" href="https://auth.xpsysinc.com/" hidden>Expected Moves</a>
       <span class="icon-actions" id="nav-icons" hidden>
         <a class="icon-btn" href="https://auth.xpsysinc.com/welcome" title="Your apps" aria-label="Your apps"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></svg></a>
         <button class="icon-btn settings-toggle" id="nav-preferences" type="button" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -213,7 +259,7 @@ footer a{color:#7dd3fc}
 <main id="top">
   <div class="hero">
     <div class="wrap"><div class="hero-grid"><div>
-      <p class="kicker" style="color:#7dd3fc">Application Security · Findings → Fixes</p>
+      <p class="kicker">Application Security · Findings → Fixes</p>
       <h1>Your scanner found 400 issues. <em>Which 12 matter?</em></h1>
       <p class="lede">Xpedite AppSec triages findings, reviews the code behind them, and gives your team a ranked fix pipeline — with retest to prove closure.</p>
       <div class="btns">
@@ -253,8 +299,9 @@ footer a{color:#7dd3fc}
       <h2>Built for the industries that can&rsquo;t afford downtime</h2>
       <p class="section-intro">Regulated, operational, and safety-critical work — where compliance, reliability, and data you can trust are part of the product, not an afterthought.</p>
       <div class="ind-grid">
-        <div class="ind-card"><img src="images/aerospace.jpg" alt="Engineer in a safety vest beside an aircraft in a hangar"><div><span class="tag">Aerospace &amp; Aviation</span><h3>Aerospace</h3><p>Flight systems and aviation integrations — third-party APIs, booking, and automation, delivered through Azure API Management, including the Boeing ForeFlight API integration.</p></div></div>
-        <div class="ind-card"><img src="images/manufacturing.jpg" alt="Blue robotic arm on an automated plant assembly line"><div><span class="tag">Manufacturing</span><h3>Manufacturing</h3><p>Plant and QC data made usable — control-chart dashboards for construction-materials testing, with spec limits and out-of-spec flags, so a QC team can read a chart in seconds and act on it.</p></div></div>
+        <div class="ind-card"><img src="images/aerospace.jpg" alt="Engineer in a safety vest beside an aircraft in a hangar"><div><span class="tag">Aerospace &amp; Aviation</span><h3>Aerospace</h3><p>Flight systems and aviation integrations — third-party APIs, booking, and automation, delivered through Azure API Management, including third-party flight-data API integration.</p></div></div>
+        <div class="ind-card"><img src="images/manufacturing.jpg" alt="Blue robotic arm on an automated plant assembly line"><div><span class="tag">Manufacturing</span><h3>Manufacturing</h3><p>Plant and QC data made usable — SCADA/HMI and control-chart dashboards for construction-materials testing, with historian reporting, spec limits and out-of-spec flags, so a QC team can read a chart in seconds and act on it.</p></div></div>
+        <div class="ind-card"><img src="images/semiconductor.svg" alt="Microchip with circuit traces"><div><span class="tag">Semiconductor &amp; Embedded</span><h3>Semiconductor</h3><p>x86 platform software, notebook embedded work, sleep-state and power behavior, and graphics card testing with OpenGL and DirectX; today, device tooling, compliance workflows, and test automation for hardware teams.</p></div></div>
         <div class="ind-card"><img src="images/healthcare.jpg" alt="Stethoscope beside a laptop"><div><span class="tag">Healthcare</span><h3>Healthcare</h3><p>HIPAA-regulated systems — patient communications, billing, and claims tools, and remote patient management.</p></div></div>
         <div class="ind-card"><img src="images/government.jpg" alt="United States Capitol building"><div><span class="tag">Government</span><h3>Government</h3><p>Public-sector systems to federal and state standards — campaign finance and disclosure, and SharePoint solutions, workflows, and reporting.</p></div></div>
       </div>
@@ -281,40 +328,40 @@ footer a{color:#7dd3fc}
 
   <section id="selected-work">
     <div class="wrap">
-      <p class="kicker">Selected work</p>
-      <h2>Work we&rsquo;ve delivered</h2>
-      <p class="section-intro">Three engagements in full — the problem the client brought us, what we built, and what it does today — then the rest of the client roster.</p>
+      <p class="kicker">Selected work · AppSec first</p>
+      <h2>Security work we&rsquo;ve delivered</h2>
+      <p class="section-intro">Sector only — no client names without consent. AppSec engagements first: findings triaged, identity and API controls built in, fixes retested with evidence.</p>
       <div class="case">
-        <h3>Flight booking, integrated with ForeFlight</h3>
-        <div class="case-row"><b>The problem</b><p>An aviation team needed its third-party systems, automations, and flight booking to run through one secure, governed integration layer.</p></div>
-        <div class="case-row"><b>What we built</b><p>Third-party interfaces, system integrations, and automations delivered through Azure API Management — including the Boeing ForeFlight API integration — with flight booking built in.</p></div>
-        <div class="case-row"><b>The result</b><p>Booking and integrations run through one managed API layer, delivered to production standards.</p></div>
-        <p class="client-line">Client — <b>Satcom Direct</b> · Aviation</p>
+        <h3>AppSec triage &amp; secure design — government</h3>
+        <div class="case-row"><b>The problem</b><p>A state disclosure system needed scanner findings turned into fixes, with single sign-on and standards evidence that survives review.</p></div>
+        <div class="case-row"><b>What we did</b><p>SAST/DAST triage and OWASP Top 10 remediation; security architecture (zones, RBAC, field-level security, auditing, TLS 1.2, AES-256); ADFS + OIDC/OAuth 2.0/JWT single sign-on; California SAM 5300 / NIST SP 800-53 alignment, FIPS 199 moderate.</p></div>
+        <div class="case-row"><b>The result</b><p>Findings ranked and remediated with evidence; disclosure system designed to state and federal standards on Azure.</p></div>
+        <p class="client-line">Sector — <b>Government</b> · Campaign finance &amp; disclosure</p>
       </div>
       <div class="case">
-        <h3>Campaign finance disclosure, built to state standards</h3>
-        <div class="case-row"><b>The problem</b><p>A state agency needed campaign finance and disclosure handled to federal and state standards, with single sign-on for its users.</p></div>
-        <div class="case-row"><b>What we built</b><p>A campaign finance and disclosure system on Azure — Angular, Node.js, WebAPI, SQL Server — with ADFS single sign-on.</p></div>
-        <div class="case-row"><b>The result</b><p>A disclosure system designed to federal and state standards, running on Azure.</p></div>
-        <p class="client-line">Client — <b>California Secretary of State</b> · Government</p>
+        <h3>API security &amp; identity — aviation</h3>
+        <div class="case-row"><b>The problem</b><p>Third-party systems, automations and flight booking had to run through one secure, governed integration layer.</p></div>
+        <div class="case-row"><b>What we did</b><p>Azure API Management policies with client-certificate authentication and rate limits, Azure AD / Auth0 identity, Key Vault secrets, TLS/encryption and monitoring; third-party flight-data API integration with booking built in.</p></div>
+        <div class="case-row"><b>The result</b><p>Booking and integrations run through one managed, authenticated API layer, delivered to production standards.</p></div>
+        <p class="client-line">Sector — <b>Aviation</b> · Flight systems &amp; booking</p>
       </div>
       <div class="case">
-        <h3>A complex services system, moved to Azure</h3>
-        <div class="case-row"><b>The problem</b><p>A healthcare services system needed to move to the Azure cloud, with an internet-facing application and a payment gateway.</p></div>
-        <div class="case-row"><b>What we built</b><p>The Azure cloud migration, Power BI proofs of concept, and an internet-facing application with a payment gateway.</p></div>
+        <h3>Secure cloud migration &amp; payments — healthcare</h3>
+        <div class="case-row"><b>The problem</b><p>A healthcare services system needed to move to Azure with an internet-facing application and a payment gateway — HIPAA/PCI scope in play.</p></div>
+        <div class="case-row"><b>What we did</b><p>Azure cloud migration with identity, network and configuration hardening, Power BI proofs of concept, and an internet-facing application with a payment gateway.</p></div>
         <div class="case-row"><b>The result</b><p>The services system runs on Azure, with public access and payments in place.</p></div>
-        <p class="client-line">Client — <b>DXC Technology · Denti-Cal</b> · Healthcare</p>
+        <p class="client-line">Sector — <b>Healthcare</b> · Services &amp; payments</p>
       </div>
-      <h3 style="margin:28px 0 4px;color:var(--heading);font-size:19px">More client work</h3>
+      <h3 style="margin:28px 0 4px;color:var(--heading);font-size:19px">More delivered work</h3>
       <div class="more-list">
-        <div class="more-item"><div><h4>Device management &amp; compliance tooling</h4><span class="who">Intel Corporation · Technology</span></div><p>An online tool for third-party device management that became the model across Intel product groups — plus FCC compliance process management, a Digital Health Guide, and IP management systems.</p></div>
-        <div class="more-item"><div><h4>Enterprise search across unstructured data</h4><span class="who">Hewlett Packard · Enterprise software</span></div><p>Autonomy IDOL enterprise search across law firms, healthcare, financial, and IT clients, aggregating terabytes of unstructured data.</p></div>
-        <div class="more-item"><div><h4>Patient communications, billing &amp; claims</h4><span class="who">Vision Service Plan · Healthcare</span></div><p>A suite of tools for patient communications, billing, claims, inventory, and business analysis.</p></div>
-        <div class="more-item"><div><h4>SharePoint solutions &amp; reporting</h4><span class="who">Sacramento Municipal Utility District · California Department of Health Services · Public sector</span></div><p>SharePoint solutions, workflows, and reporting — including HIPAA-regulated work for the Department of Health Services.</p></div>
+        <div class="more-item"><div><h4>Device management &amp; compliance tooling</h4><span class="who">Semiconductor · Technology</span></div><p>An online tool for third-party device management that became the model across product groups — plus FCC compliance process management, a Digital Health Guide, and IP management systems.</p></div>
+        <div class="more-item"><div><h4>Enterprise search across unstructured data</h4><span class="who">Enterprise software · Technology</span></div><p>Enterprise search across law firms, healthcare, financial, and IT clients, aggregating terabytes of unstructured data.</p></div>
+        <div class="more-item"><div><h4>Patient communications, billing &amp; claims</h4><span class="who">Healthcare · Vision benefits</span></div><p>A suite of tools for patient communications, billing, claims, inventory, and business analysis.</p></div>
+        <div class="more-item"><div><h4>SharePoint solutions &amp; reporting</h4><span class="who">Public sector · Utilities &amp; health services</span></div><p>SharePoint solutions, workflows, and reporting — including HIPAA-regulated health-services work.</p></div>
       </div>
-      <p class="note">Technologies we build with</p>
+      <p class="note">Capabilities &amp; outcomes</p>
       <div class="pill-row" style="margin-top:16px">
-        <span class="pill">Azure</span><span class="pill">AWS</span><span class="pill">C# / .NET</span><span class="pill">ASP.NET WebAPI</span><span class="pill">Angular</span><span class="pill">Next.js</span><span class="pill">Node.js</span><span class="pill">SQL Server</span><span class="pill">Python</span><span class="pill">Power BI</span><span class="pill">Azure API Management</span><span class="pill">Azure AD / ADFS</span><span class="pill">OAuth 2.0 / OpenID Connect</span>
+        <span class="pill">Ranked fix pipeline</span><span class="pill">Evidence on every finding</span><span class="pill">Retest-verified closure</span><span class="pill">Identity &amp; API controls</span><span class="pill">Standards-mapped reporting</span><span class="pill">Secure delivery to production</span>
       </div>
     </div>
   </section>
@@ -367,7 +414,7 @@ footer a{color:#7dd3fc}
 <footer>
   <div class="wrap">
     <div><b>Xpedite Systems Inc</b><br>Application Security · AppSec Triage &amp; Remediation<br>Folsom, CA 95630</div>
-    <div><a href="https://auth.xpsysinc.com/support">Support</a> · <a href="https://auth.xpsysinc.com/contact">Contact us</a> · <a href="https://auth.xpsysinc.com/feedback">Feedback</a> · <a href="https://auth.xpsysinc.com/about">About us</a><br>© 2026 Xpedite Systems Inc<br><span style="font-size:12px">Photography: Unsplash stock imagery, used for illustration. Client names are shown as text, not trademark logos.</span></div>
+    <div><a href="https://auth.xpsysinc.com/support">Support</a> · <a href="https://auth.xpsysinc.com/contact">Contact us</a> · <a href="https://auth.xpsysinc.com/feedback">Feedback</a> · <a href="https://auth.xpsysinc.com/about">About us</a><br>© 2026 Xpedite Systems Inc</div>
   </div>
 </footer>
 <script>
@@ -399,10 +446,8 @@ footer a{color:#7dd3fc}
     .then(function(d){
       if(!d||!d.authenticated) return;
       link.hidden=true;
-      // Expected Moves text link; Your apps is the 9-dot icon
-      // only — no duplicate text link (Madhu Dec 22, 2026).
-      var em=document.getElementById('nav-expected-moves');
-      if(em) em.hidden=false;
+      // Expected Moves lives in the 9-dot Your apps registry
+      // only — no loose duplicate nav link (Madhu Dec 22, 2026).
       var icons=document.getElementById('nav-icons');
       if(icons) icons.hidden=false;
       var name=(d.user&&d.user.name||'').trim();

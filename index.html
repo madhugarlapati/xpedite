@@ -162,7 +162,6 @@ footer b{color:#fff}
       <a href="#selected-work">Selected work</a>
       <a href="#process">Process</a>
       <a id="nav-login" href="https://auth.xpsysinc.com/login">Login</a>
-      <a id="nav-your-apps" href="https://auth.xpsysinc.com/welcome" hidden>Your apps</a>
       <a id="nav-expected-moves" href="https://auth.xpsysinc.com/" hidden>Expected Moves</a>
       <span class="icon-actions" id="nav-icons" hidden>
         <a class="icon-btn" href="https://auth.xpsysinc.com/welcome" title="Your apps" aria-label="Your apps"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></svg></a>
@@ -375,12 +374,10 @@ footer b{color:#fff}
     .then(function(d){
       if(!d||!d.authenticated) return;
       link.hidden=true;
-      // Explicit text links too: on phones the hamburger is the
-      // menu, and an unlabeled 9-dot row was not discoverable
-      // (Madhu Dec 21, 2026 — "no 9 dots on home").
-      ['nav-your-apps','nav-expected-moves'].forEach(function(id){
-        var el=document.getElementById(id); if(el) el.hidden=false;
-      });
+      // Expected Moves text link; Your apps is the 9-dot icon
+      // only — no duplicate text link (Madhu Dec 22, 2026).
+      var em=document.getElementById('nav-expected-moves');
+      if(em) em.hidden=false;
       var icons=document.getElementById('nav-icons');
       if(icons) icons.hidden=false;
       var name=(d.user&&d.user.name||'').trim();

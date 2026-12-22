@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xpedite Systems Inc — Enterprise Software, Cloud, Data &amp; AI | We build products for clients</title>
+<title>Xpedite AppSec — Application Security Triage, Code Review &amp; Remediation</title>
 <link rel="icon" type="image/svg+xml" href="images/logo.svg">
-<meta name="description" content="Xpedite Systems Inc designs, builds, and supports enterprise-grade software for clients — custom platforms, dashboards, integrations, cloud modernization, and AI-enabled features, delivered to production standards.">
+<meta name="description" content="Xpedite AppSec triages scanner findings, reviews code and APIs, threat-models, and retests fixes — authorized testing only, evidence on every finding.">
 <script>
 /* Theme Light/Dark/System (Dec 17, 2026): resolve before paint.
    Preference in localStorage + .xpsysinc.com cookie, shared with
@@ -57,6 +57,10 @@ header{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:3px
 .hero-logos p{margin:0 0 14px;color:#9fb3c8;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
 .logos{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
 .logos span{color:#dbe7f3;font-weight:700;font-size:16px;letter-spacing:.2px;opacity:.92}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding-bottom:64px}
+.term{background:#07182e;border:1px solid #1e4a6e;border-radius:16px;overflow:hidden}.termbar{background:#0b2a4a;padding:10px 14px;color:#7dd3fc;font-size:13px}.term pre{margin:0;padding:18px;font:13.5px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#cbd5e1;white-space:pre-wrap}.term .k{color:#38bdf8}.term .g{color:#4ade80}.term .y{color:#facc15}.term .r{color:#f87171}
+.pill-row.hero-pills{margin-top:24px}.hero-pills .pill{background:transparent;border-color:#1e4a6e;color:#a8bdd2}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
 .hero-img{width:100%;height:340px;object-fit:cover;border-radius:16px;margin-top:36px;display:block;border:1px solid rgba(255,255,255,.22)}
 .ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .ind-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -120,6 +124,18 @@ footer{background:#071a2e;color:#8fa3bd;padding:36px 0 40px;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#fff}
 .note{font-size:13.5px;color:var(--muted)}
+.settings-toggle[hidden]{display:none}
+.icon-actions{display:inline-flex;align-items:center;gap:2px;margin-left:8px}
+.icon-actions[hidden]{display:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:#dbe7f3;cursor:pointer;font-family:inherit}
+.icon-btn:hover{color:#fff;background:rgba(255,255,255,.12)}
+.avatar-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:4px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.avatar-panel{position:absolute;top:100%;right:24px;min-width:260px;background:var(--navy);border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.4);padding:14px 18px;z-index:21;display:none;color:#dbe7f3}
+.avatar-panel.open{display:block}
+.avatar-panel .panel-link{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#dbe7f3;font-size:15px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;font-family:inherit}
+.avatar-panel .panel-link:hover{background:rgba(255,255,255,.12);color:#fff}
+.avatar-name{margin:2px 0 0;color:#fff;font-size:16px;font-weight:700}
+.avatar-email{margin:0 0 8px;color:#9fb3c8;font-size:14px;overflow-wrap:anywhere}
 .settings-toggle{background:transparent;border:0;color:#dbe7f3;font-size:15px;font-weight:600;padding:8px 12px;border-radius:7px;cursor:pointer;font-family:inherit}
 .settings-toggle:hover{color:#fff;background:rgba(255,255,255,.12)}
 .settings-panel{position:absolute;top:100%;right:24px;min-width:280px;background:var(--navy);border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.4);padding:14px 18px;z-index:21;display:none}
@@ -140,13 +156,19 @@ footer b{color:#fff}
     <a class="logo" href="#top" aria-label="Xpedite Systems Inc — home"><svg class="mark" viewBox="0 0 56 56" role="img" aria-label="Xpedite Systems logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="56" height="56" rx="12" fill="url(#lg)"/><path d="M15 14 L28 28 L15 42" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 14 L28 28 L41 42" fill="none" stroke="#0a2540" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><circle cx="28" cy="28" r="3.4" fill="#fff"/></svg><span><b>XPEDITE</b><small>SYSTEMS INC.</small></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav id="site-nav">
-      <a href="#services">Services</a>
-      <a href="#industries">Industries</a>
+      <a href="#services">AppSec Services</a>
+      <a href="#trust">Trust</a>
       <a href="#products">Products</a>
       <a href="#selected-work">Selected work</a>
       <a href="#process">Process</a>
       <a id="nav-login" href="https://auth.xpsysinc.com/login">Login</a>
-      <button class="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+      <a id="nav-your-apps" href="https://auth.xpsysinc.com/welcome" hidden>Your apps</a>
+      <a id="nav-expected-moves" href="https://auth.xpsysinc.com/" hidden>Expected Moves</a>
+      <span class="icon-actions" id="nav-icons" hidden>
+        <a class="icon-btn" href="https://auth.xpsysinc.com/welcome" title="Your apps" aria-label="Your apps"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></svg></a>
+        <button class="icon-btn settings-toggle" id="nav-preferences" type="button" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+        <button class="avatar-btn" id="nav-avatar" type="button" title="Account" aria-label="Account" aria-expanded="false" aria-controls="avatar-panel">?</button>
+      </span>
       <a class="cta-top" href="#contact">Start a project</a>
     </nav>
   </div>
@@ -157,35 +179,47 @@ footer b{color:#fff}
       </span>
     </div>
   </div>
+  <div class="avatar-panel" id="avatar-panel" aria-label="Account">
+    <p class="avatar-name" id="avatar-name" hidden></p>
+    <p class="avatar-email" id="avatar-email" hidden></p>
+    <button class="panel-link" id="avatar-logout" type="button">Logout</button>
+  </div>
 </header>
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
-      <h1>We build enterprise-grade products <em>for clients.</em></h1>
-      <p class="lede">Your team has a problem off-the-shelf software won&rsquo;t solve. We design, build, and support the custom platform that does — delivered to production, secured to enterprise standards, and supported long after launch.</p>
+    <div class="wrap"><div class="hero-grid"><div>
+      <p class="kicker" style="color:#7dd3fc">Application Security · Findings → Fixes</p>
+      <h1>Your scanner found 400 issues. <em>Which 12 matter?</em></h1>
+      <p class="lede">Xpedite AppSec triages findings, reviews the code behind them, and gives your team a ranked fix pipeline — with retest to prove closure.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="#contact">Start a project</a>
-        <a class="btn btn-ghost" href="#products">See products we&rsquo;ve built</a>
+        <a class="btn btn-primary" href="#contact">Triage my findings</a>
+        <a class="btn btn-ghost" href="#services">See services</a>
       </div>
-      <img class="hero-img" src="images/team.jpg" alt="A product team working together around laptops">
-    </div>
+      <div class="pill-row hero-pills"><span class="pill">Web &amp; API security</span><span class="pill">Secure code review</span><span class="pill">Threat modeling</span><span class="pill">Cloud app security</span></div>
+    </div><div class="term" aria-label="Illustrative triage output"><div class="termbar">● ● ●&nbsp; xpedite-appsec — triage</div><pre><span class="k">$</span> triage --scope authorized
+<span class="y">!</span> duplicate / false-positive  → deprioritize
+<span class="r">●</span> broken access control       → fix first
+<span class="r">●</span> exposed secret in repo      → rotate now
+<span class="y">●</span> missing rate limit (auth)   → schedule
+<span class="g">✓</span> evidence on every finding
+<span class="g">✓</span> retest after fix — closure verified</pre></div></div></div>
   </div>
 
   <section id="services">
     <div class="wrap">
-      <p class="kicker">Capabilities</p>
-      <h2>What Xpedite builds</h2>
-      <p class="section-intro">Every engagement starts with the business problem, not the technology. We evaluate build-vs.-buy honestly, design to your enterprise standards, and stay through launch and support.</p>
+      <p class="kicker">AppSec Services</p>
+      <h2>Secure software, shipped confidently.</h2>
+      <p class="section-intro">Start where risk is highest. Findings ranked by exploitability, business impact and fix effort — not a generic report dump.</p>
       <div class="grid">
-        <div class="card"><span class="num">01</span><h3>Custom Products &amp; Platforms</h3><p>One accountable delivery, from discovery and architecture to production readiness, backup, and monitoring — .NET / Angular / Next.js, SQL Server, and cloud hosting.</p><span class="tag">Product development</span></div>
-        <div class="card"><span class="num">02</span><h3>Dashboards &amp; Data Visualization</h3><p>Control charts, expected-move tables, and portfolio views your team can read in seconds and act on — phone-first, with data quality and spec limits built in, not bolted on.</p><span class="tag">Data visualization</span></div>
-        <div class="card"><span class="num">03</span><h3>APIs &amp; Systems Integration</h3><p>REST / WebAPI and Azure API Management, plus secure third-party integrations — conditional policies, client-certificate authentication, rate limits — and ETL with Azure Data Factory.</p><span class="tag">Integration</span></div>
-        <div class="card"><span class="num">04</span><h3>Cloud &amp; Modernization</h3><p>Azure and AWS migration and modernization, hybrid design, and disaster recovery — so the system you launch is the system you can still run in three years.</p><span class="tag">Azure · AWS</span></div>
-        <div class="card"><span class="num">05</span><h3>Security, Identity &amp; Compliance</h3><p>Azure AD / ADFS, OAuth 2.0 / OpenID Connect, Okta, and Auth0; OWASP remediation, SonarQube / Veracode / Qualys analysis, encryption in transit and at rest, and compliance to PCI-DSS, HIPAA, NIST 800-53, FIPS, FedRAMP, and California SAM-5300.</p><span class="tag">Security &amp; compliance</span></div>
-        <div class="card"><span class="num">06</span><h3>AI-Enabled Product Features</h3><p>RAG over your own data and agent features inside a real app — Azure OpenAI called server-side, key never in the browser — evaluated for security, privacy, data governance, scalability, and support before we ship it.</p><span class="tag">Applied AI</span></div>
+        <div class="card"><span class="num">01</span><h3>AppSec triage</h3><p>Validate scanner and pentest findings, remove false positives, rank what to fix first.</p><span class="tag">Triage</span></div>
+        <div class="card"><span class="num">02</span><h3>Secure code review</h3><p>Auth, authorization, input handling, secrets, dependencies, business-logic flaws.</p><span class="tag">Review</span></div>
+        <div class="card"><span class="num">03</span><h3>API security</h3><p>Authentication, rate limits, object-level authorization, data exposure, abuse cases.</p><span class="tag">Test</span></div>
+        <div class="card"><span class="num">04</span><h3>Threat modeling</h3><p>Trust boundaries and attack paths mapped before you build or ship.</p><span class="tag">Design</span></div>
+        <div class="card"><span class="num">05</span><h3>Cloud app security</h3><p>Identity, storage, network exposure and configuration risks around your app.</p><span class="tag">Harden</span></div>
+        <div class="card"><span class="num">06</span><h3>Remediation &amp; retest</h3><p>Fix with your developers, retest, and close findings with evidence.</p><span class="tag">Closure</span></div>
       </div>
-      <p class="note" style="margin-top:24px">Engagements: fixed-scope product build · architecture review &amp; advisory · ongoing product development. Scope and pricing are agreed after a discovery call — no rates are quoted on this site.</p>
+      <p class="note" style="margin-top:24px">Also: custom platforms, dashboards, APIs and cloud modernization — AppSec-led, delivered to production. Scope and pricing agreed after a discovery call; no rates quoted on this site.</p>
     </div>
   </section>
 
@@ -264,13 +298,27 @@ footer b{color:#fff}
   <section id="process">
     <div class="wrap">
       <p class="kicker">How we work</p>
-      <h2>From problem to production</h2>
+      <h2>The fix pipeline</h2>
       <p class="section-intro">A disciplined, enterprise delivery process — with working software at every stage, not just at the end.</p>
       <div class="steps">
-        <div class="step"><div class="step-n">1</div><h3>Discover</h3><p>Business problem, users, data, constraints, and vendors — documented, with build-vs.-buy and trade-offs stated plainly.</p></div>
-        <div class="step"><div class="step-n">2</div><h3>Design</h3><p>Architecture diagrams, data flows, integration designs, and nonfunctional requirements your team can build to.</p></div>
-        <div class="step"><div class="step-n">3</div><h3>Build &amp; secure</h3><p>Working software in small, reviewable steps, with secure coding, code analysis, and peer review throughout.</p></div>
-        <div class="step"><div class="step-n">4</div><h3>Launch &amp; support</h3><p>Backup and disaster recovery, monitoring, release management, and support — so launch day is not the risky day.</p></div>
+        <div class="step"><div class="step-n">1</div><h3>Scope</h3><p>Systems, access, rules of engagement, and what “done” means — in writing.</p></div>
+        <div class="step"><div class="step-n">2</div><h3>Triage</h3><p>Validate findings. Separate real risk from scanner noise.</p></div>
+        <div class="step"><div class="step-n">3</div><h3>Prioritize</h3><p>Ranked fix list with owner, effort and evidence.</p></div>
+        <div class="step"><div class="step-n">4</div><h3>Fix &amp; retest</h3><p>Verify closures. Leave a checklist your team keeps.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust" class="alt">
+    <div class="wrap">
+      <p class="kicker">Trust</p>
+      <h2>Built on trust, not claims</h2>
+      <div class="grid">
+        <div class="card"><h3>Authorized testing only</h3><p>Written scope before any active testing.</p></div>
+        <div class="card"><h3>Evidence with every finding</h3><p>Reproduction, impact, practical fix.</p></div>
+        <div class="card"><h3>Your data stays yours</h3><p>Agreed handling, retention and deletion.</p></div>
+        <div class="card"><h3>Plain language</h3><p>Executives get risk, developers get exact fixes.</p></div>
+        <div class="card"><h3>No invented proof</h3><p>No borrowed logos, metrics or testimonials.</p></div>
       </div>
     </div>
   </section>
@@ -279,7 +327,7 @@ footer b{color:#fff}
     <div class="wrap">
       <div class="contact-box">
         <p class="kicker" style="color:#7dd3fc">Contact</p>
-        <h2>Have a product to build?</h2>
+        <h2>Turn findings into fixes.</h2>
         <p>Tell us the problem, who uses it, and what good looks like. We&rsquo;ll reply with honest next steps — including whether a smaller fix, an off-the-shelf tool, or a different approach would serve you better than a custom build.</p>
         <div class="btns">
           <a class="btn btn-primary" href="mailto:info@xpsysinc.com">Email Xpedite Systems</a>
@@ -294,8 +342,8 @@ footer b{color:#fff}
 </main>
 <footer>
   <div class="wrap">
-    <div><b>Xpedite Systems Inc</b><br>Enterprise Software · Cloud · Data &amp; AI<br>Folsom, CA 95630</div>
-    <div>© 2026 Xpedite Systems Inc<br><span style="font-size:12px">Photography: Unsplash stock imagery, used for illustration. Client names are shown as text, not trademark logos.</span></div>
+    <div><b>Xpedite Systems Inc</b><br>Application Security · AppSec Triage &amp; Remediation<br>Folsom, CA 95630</div>
+    <div><a href="https://auth.xpsysinc.com/support">Support</a> · <a href="https://auth.xpsysinc.com/contact">Contact us</a> · <a href="https://auth.xpsysinc.com/feedback">Feedback</a> · <a href="https://auth.xpsysinc.com/about">About us</a><br>© 2026 Xpedite Systems Inc<br><span style="font-size:12px">Photography: Unsplash stock imagery, used for illustration. Client names are shown as text, not trademark logos.</span></div>
   </div>
 </footer>
 <script>
@@ -316,7 +364,9 @@ footer b{color:#fff}
 
 <script>
 // Shared login: ask auth who is logged in (httpOnly cookie on
-// .xpsysinc.com). Logged in -> Admin/Welcome + Logout instead of Login.
+// .xpsysinc.com). Logged in -> Google-style icons (
+// Your apps grid, Settings gear, avatar email+Logout; Support in footer)
+// instead of Login. Anonymous: Login only, no icons.
 (function(){
   var link=document.getElementById('nav-login');
   if(!link) return;
@@ -324,23 +374,50 @@ footer b{color:#fff}
     .then(function(r){return r.ok?r.json():null;})
     .then(function(d){
       if(!d||!d.authenticated) return;
-      link.textContent=d.is_admin?'Admin':'My account';
-      link.href=d.is_admin?'https://auth.xpsysinc.com/admin':'https://auth.xpsysinc.com/welcome';
-      var out=document.createElement('a');
-      out.href='#'; out.textContent='Logout';
-      out.addEventListener('click',function(e){
-        e.preventDefault();
+      link.hidden=true;
+      // Explicit text links too: on phones the hamburger is the
+      // menu, and an unlabeled 9-dot row was not discoverable
+      // (Madhu Dec 21, 2026 — "no 9 dots on home").
+      ['nav-your-apps','nav-expected-moves'].forEach(function(id){
+        var el=document.getElementById(id); if(el) el.hidden=false;
+      });
+      var icons=document.getElementById('nav-icons');
+      if(icons) icons.hidden=false;
+      var name=(d.user&&d.user.name||'').trim();
+      var email=(d.user&&d.user.email||'').trim();
+      var avatar=document.getElementById('nav-avatar');
+      if(avatar) avatar.textContent=(name&&name.toLowerCase()!=='admin'?name:email||'?').charAt(0).toUpperCase();
+      var nameEl=document.getElementById('avatar-name');
+      if(nameEl&&name&&name.toLowerCase()!=='admin'){nameEl.textContent=name;nameEl.hidden=false;}
+      var emailEl=document.getElementById('avatar-email');
+      if(emailEl&&email){emailEl.textContent=email;emailEl.hidden=false;}
+      var panel=document.getElementById('avatar-panel');
+      if(avatar&&panel){
+        avatar.addEventListener('click',function(){
+          var open=panel.classList.toggle('open');
+          avatar.setAttribute('aria-expanded',open?'true':'false');
+        });
+        document.addEventListener('pointerdown',function(e){
+          if(panel.classList.contains('open')&&!panel.contains(e.target)&&e.target!==avatar){
+            panel.classList.remove('open');avatar.setAttribute('aria-expanded','false');
+          }
+        });
+        document.addEventListener('keydown',function(e){
+          if(e.key==='Escape'){panel.classList.remove('open');avatar.setAttribute('aria-expanded','false');}
+        });
+      }
+      var out=document.getElementById('avatar-logout');
+      if(out) out.addEventListener('click',function(){
         fetch('https://auth.xpsysinc.com/api/auth/logout',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}'})
           .then(function(){location.reload();})
           .catch(function(){location.reload();});
       });
-      link.parentNode.insertBefore(out,link.nextSibling);
     })
     .catch(function(){});
 })();
 </script>
 <script>
-/* Settings panel + Theme Light/Dark/System. Same storage as the
+/* Settings panel (gear, revealed after login) + Theme Light/Dark/System. Same storage as the
    app (localStorage + .xpsysinc.com cookie) so choices match. */
 (function(){
   var toggle=document.querySelector('.settings-toggle');

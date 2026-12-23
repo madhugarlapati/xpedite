@@ -72,8 +72,8 @@ header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px
 .hero-pills .pill{background:rgba(4,32,56,.42);border-color:rgba(186,230,253,.55);color:#e0f2fe}
 /* Trust band: sectors & standards only, no client names/logos */
 .trust-band{background:linear-gradient(90deg,#0369a1,#0284c7 55%,#0ea5e9);color:#fff}
-.trust-in{max-width:1360px;margin:0 auto;padding:34px 40px;display:flex;align-items:center;justify-content:center;gap:26px 48px;flex-wrap:wrap;text-align:center}
-.trust-label{margin:0;font-size:14px;line-height:1.45;color:#bae6fd;max-width:190px;text-align:left;font-weight:600}
+.trust-in{max-width:1360px;margin:0 auto;padding:34px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.trust-label{margin:0;font-size:14px;line-height:1.45;color:#bae6fd;white-space:nowrap;text-align:center;font-weight:600}
 .trust-items{display:flex;align-items:center;gap:22px 52px;flex-wrap:wrap;justify-content:center}
 .trust-items span{font-size:21px;color:#fff;white-space:nowrap}
 .t-gov{font-weight:800;letter-spacing:.14em}.t-av{font-weight:600;letter-spacing:.04em;font-style:italic}.t-health{font-weight:750}.t-owasp{font-weight:800;letter-spacing:.2em}.t-nist{font-weight:800;letter-spacing:.3em}
@@ -413,13 +413,13 @@ footer{padding:44px 0 48px}
   <section id="intro">
     <div class="wrap intro-in">
       <p>You don&rsquo;t need a bigger scanner report. You need to know <strong>which findings an attacker can actually reach</strong>, what they put at risk, and what to fix first.</p>
-      <p>Xpedite validates scanner and pentest findings against your code and configuration, removes the noise, and ranks the rest by exploitability, business impact and fix effort &mdash; then works with your developers through remediation and retest.</p>
+      <p>Xpedite validates scanner and pentest findings against your code and configuration, removes the noise, and ranks the rest by exploitability, business impact and fix effort &mdash; then pairs with your developers until the risky paths are closed.</p>
       <div class="intro-actions">
-        <a class="btn" href="#triage">Triage my findings</a>
-        <a class="btn btn-outline" href="#services">See services</a>
+        <a class="btn" href="#contact">Book a discovery call</a>
+        <a class="btn btn-outline" href="#process">How it works</a>
       </div>
       <div class="pill-row">
-        <p class="standards-pill"><span aria-hidden="true">&#128737;</span> <span><b>OWASP</b> &middot; <b>NIST</b> &middot; <b>HIPAA</b> &middot; <b>FedRAMP</b> &middot; <b>SAM 5300</b></span> <span>Standards we work to &mdash; findings ranked, evidence attached, closure retested</span></p>
+        <p class="standards-pill"><span aria-hidden="true">&#128737;</span> <span>Web, API and cloud — one clear fix queue</span></p>
       </div>
     </div>
   </section>
@@ -430,8 +430,8 @@ footer{padding:44px 0 48px}
         <div>
           <p class="kicker">Triage, ranked</p>
           <h2>From scanner noise to a ranked fix queue.</h2>
-          <p class="section-intro" style="margin-bottom:0">Every finding validated, ranked by exploitability and business impact, and closed only when retest proves it.</p>
-          <p class="standards-pill"><span class="shield" aria-hidden="true">✓</span><span>Aligned to <b>OWASP</b> · <b>NIST</b> · <b>HIPAA</b> · <b>FedRAMP</b> · <b>SAM 5300</b> — evidence on every finding</span></p>
+          <p class="section-intro" style="margin-bottom:0">Real, reachable issues first — duplicates and dead ends removed.</p>
+          <p class="standards-pill"><span class="shield" aria-hidden="true">✓</span><span>Mapped to the standards your auditors ask for</span></p>
         </div>
         <div class="term" aria-label="Illustrative AppSec triage queue">
           <div class="termbar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span>xpedite-appsec — triage</span><span class="term-badge">RANKED QUEUE</span></div>
@@ -460,7 +460,7 @@ footer{padding:44px 0 48px}
               <div class="bar-row"><span>In remediation</span><div class="bar"><i style="width:54%"></i></div></div>
               <div class="bar-row"><span>Retest verified</span><div class="bar"><i class="green" style="width:36%"></i></div></div>
             </div>
-            <div class="term-foot"><span><b>✓</b> evidence on every finding</span><span><b>✓</b> retest after fix — closure verified</span></div>
+            <div class="term-foot"><span><b>✓</b> owner + effort on each item</span><span><b>✓</b> same-pattern check in nearby code</span></div>
           </div>
         </div>
       </div>
@@ -490,14 +490,14 @@ footer{padding:44px 0 48px}
     <div class="wrap">
       <p class="kicker">AppSec Services</p>
       <h2>Secure software, shipped confidently.</h2>
-      <p class="section-intro">Start where risk is highest. Findings ranked by exploitability, business impact and fix effort — not a generic report dump.</p>
+      <p class="section-intro">Start with the paths an attacker can reach — not a generic report dump.</p>
       <div class="grid">
         <div class="card"><span class="num">01</span><h3>AppSec triage</h3><p>Validate scanner and pentest findings, remove false positives, rank what to fix first.</p><span class="tag">Triage</span></div>
         <div class="card"><span class="num">02</span><h3>Secure code review</h3><p>Auth, authorization, input handling, secrets, dependencies, business-logic flaws.</p><span class="tag">Review</span></div>
         <div class="card"><span class="num">03</span><h3>API security</h3><p>Authentication, rate limits, object-level authorization, data exposure, abuse cases.</p><span class="tag">Test</span></div>
         <div class="card"><span class="num">04</span><h3>Threat modeling</h3><p>Trust boundaries and attack paths mapped before you build or ship.</p><span class="tag">Design</span></div>
         <div class="card"><span class="num">05</span><h3>Cloud app security</h3><p>Identity, storage, network exposure and configuration risks around your app.</p><span class="tag">Harden</span></div>
-        <div class="card"><span class="num">06</span><h3>Remediation &amp; retest</h3><p>Fix with your developers, retest, and close findings with evidence.</p><span class="tag">Closure</span></div>
+        <div class="card"><span class="num">06</span><h3>Fix support</h3><p>Fix alongside your developers and confirm the hole is gone.</p><span class="tag">Closure</span></div>
       </div>
       <p class="note" style="margin-top:24px">Also: custom platforms, dashboards, APIs and cloud modernization — AppSec-led, delivered to production. Scope and pricing agreed after a discovery call; no rates quoted on this site.</p>
     </div>
@@ -511,7 +511,7 @@ footer{padding:44px 0 48px}
       <div class="ind-grid">
         <div class="ind-card"><img src="images/aerospace.jpg" alt="Engineer in a safety vest beside an aircraft in a hangar"><div><span class="tag">Aerospace &amp; Aviation</span><h3>Aerospace</h3><p>Flight systems and aviation integrations — third-party APIs, booking, and automation, delivered through Azure API Management, including third-party flight-data API integration.</p></div></div>
         <div class="ind-card"><img src="images/manufacturing.jpg" alt="Blue robotic arm on an automated plant assembly line"><div><span class="tag">Manufacturing</span><h3>Manufacturing</h3><p>Plant and QC data made usable — SCADA/HMI and control-chart dashboards for construction-materials testing, with historian reporting, spec limits and out-of-spec flags, so a QC team can read a chart in seconds and act on it.</p></div></div>
-        <div class="ind-card"><img src="images/semiconductor.svg" alt="Microchip with circuit traces"><div><span class="tag">Semiconductor &amp; Embedded</span><h3>Semiconductor</h3><p>x86 platform software, notebook embedded work, sleep-state and power behavior, and graphics card testing with OpenGL and DirectX; today, device tooling, compliance workflows, and test automation for hardware teams.</p></div></div>
+        <div class="ind-card"><img src="images/semiconductor.webp" alt="Close-up of a semiconductor microchip on a circuit board" loading="lazy"><div><span class="tag">Semiconductor &amp; Embedded</span><h3>Semiconductor</h3><p>x86 platform software, notebook embedded work, sleep-state and power behavior, and graphics card testing with OpenGL and DirectX; today, device tooling, compliance workflows, and test automation for hardware teams.</p></div></div>
         <div class="ind-card"><img src="images/healthcare.jpg" alt="Stethoscope beside a laptop"><div><span class="tag">Healthcare</span><h3>Healthcare</h3><p>HIPAA-regulated systems, including Affordable Care Act work — patient communications, billing and claims tools, remote patient management, and identity verification with credit agencies.</p></div></div>
         <div class="ind-card"><img src="images/government.jpg" alt="United States Capitol building"><div><span class="tag">Government</span><h3>Government</h3><p>Public-sector systems to federal and state standards — California SAM 5300, FedRAMP and FIPS alignment; campaign finance and disclosure, SharePoint solutions, workflows, and reporting.</p></div></div>
       </div>
@@ -524,11 +524,11 @@ footer{padding:44px 0 48px}
       <h2>Tools we build and use in engagements</h2>
       <p class="section-intro">Not a product showcase — the working tooling behind our AppSec delivery, run in your repo and CI with your authorization.</p>
       <div class="grid">
-        <div class="card"><span class="num">01</span><h3>Findings triage pipeline</h3><p>Scanner and pentest output deduplicated, false positives removed, every finding ranked by exploitability, impact and fix effort.</p><span class="tag">Triage</span></div>
+        <div class="card"><span class="num">01</span><h3>Findings triage pipeline</h3><p>One deduplicated queue your team can work top-down.</p><span class="tag">Triage</span></div>
         <div class="card"><span class="num">02</span><h3>CI security gates</h3><p>SAST, dependency (SCA) and secrets scanning wired into CI — Semgrep, npm audit and Gitleaks — failing closed before merge.</p><span class="tag">SAST · SCA · Secrets</span></div>
         <div class="card"><span class="num">03</span><h3>DAST &amp; API testing</h3><p>Dynamic testing of running apps and APIs: authentication, object-level authorization, rate limits and data exposure.</p><span class="tag">DAST</span></div>
         <div class="card"><span class="num">04</span><h3>Client intake &amp; scope</h3><p>Structured intake questionnaire and written rules of engagement — systems, access and authorization agreed before any testing.</p><span class="tag">Scope</span></div>
-        <div class="card"><span class="num">05</span><h3>Evidence &amp; retest tracker</h3><p>Every finding carries reproduction, impact and fix; closure only after retest, with evidence your auditors can follow.</p><span class="tag">Closure</span></div>
+        <div class="card"><span class="num">05</span><h3>Evidence &amp; retest tracker</h3><p>Audit-ready trail from first report to final check.</p><span class="tag">Closure</span></div>
         <div class="card"><span class="num">06</span><h3>Standards mapping</h3><p>Findings and controls mapped to OWASP ASVS / Top 10, NIST SSDF and 800-53, FIPS, FedRAMP, California SAM 5300 and HIPAA — alignment stated honestly, never claimed as certification.</p><span class="tag">OWASP · NIST · HIPAA · FedRAMP · SAM 5300</span></div>
       </div>
       <p style="margin:22px 0 0"><a class="btn" href="appsec-demo.html">See a sample triage dashboard</a> <span style="color:var(--muted);font-size:14px">Sample data — demo charts, no client data.</span></p>
@@ -539,12 +539,12 @@ footer{padding:44px 0 48px}
     <div class="wrap">
       <p class="kicker">Selected work · AppSec first</p>
       <h2>Security work we&rsquo;ve delivered</h2>
-      <p class="section-intro">Sector only — no client names without consent. AppSec engagements first: findings triaged, identity and API controls built in, fixes retested with evidence.</p>
+      <p class="section-intro">Recent engagements, sector only — no client names without consent.</p>
       <div class="case">
         <h3>AppSec triage &amp; secure design — government</h3>
         <div class="case-row"><b>The problem</b><p>A state disclosure system needed scanner findings turned into fixes, with single sign-on and standards evidence that survives review.</p></div>
-        <div class="case-row"><b>What we did</b><p>SAST/DAST triage and OWASP Top 10 remediation; security architecture (zones, RBAC, field-level security, auditing, TLS 1.2, AES-256); ADFS + OAuth 2.0 / OpenID Connect / SAML single sign-on, multi-factor authentication, Zero Trust controls, JWT, TLS 1.2 / AES and public/private key exchange; California SAM 5300 / NIST SP 800-53 alignment, FedRAMP, FIPS 199 moderate; privacy-aware delivery — GDPR/CCPA considerations in design and data handling.</p></div>
-        <div class="case-row"><b>The result</b><p>Findings ranked and remediated with evidence; disclosure system designed to state and federal standards on Azure.</p></div>
+        <div class="case-row"><b>What we did</b><p>SAST/DAST triage and OWASP Top 10 remediation; security architecture (zones, RBAC, field-level security, auditing, TLS 1.2, AES-256); ADFS + OAuth 2.0 / OpenID Connect / SAML single sign-on, multi-factor authentication, Zero Trust controls, JWT, TLS 1.2 / AES and public/private key exchange; state and federal standards alignment, FIPS 199 moderate; privacy-aware delivery — GDPR/CCPA considerations in design and data handling.</p></div>
+        <div class="case-row"><b>The result</b><p>Disclosure system delivered on Azure to state and federal standards.</p></div>
         <p class="client-line">Sector — <b>Government</b> · Campaign finance &amp; disclosure</p>
       </div>
       <div class="case">
@@ -570,7 +570,7 @@ footer{padding:44px 0 48px}
       </div>
       <p class="note">Capabilities &amp; outcomes</p>
       <div class="pill-row" style="margin-top:16px">
-        <span class="pill">Ranked fix pipeline</span><span class="pill">Evidence on every finding</span><span class="pill">Retest-verified closure</span><span class="pill">Identity &amp; API controls — OAuth/OIDC/SAML, MFA, Zero Trust, identity verification</span><span class="pill">Standards-mapped reporting</span>
+        <span class="pill">Attack-path prioritization</span><span class="pill">Developer-ready fixes</span><span class="pill">Audit-ready reporting</span><span class="pill">Identity &amp; API controls — OAuth/OIDC/SAML, MFA, Zero Trust, identity verification</span><span class="pill">Standards-mapped reporting</span>
       </div>
     </div>
   </section>
@@ -583,8 +583,8 @@ footer{padding:44px 0 48px}
       <div class="steps">
         <div class="step"><div class="step-n">1</div><h3>Scope</h3><p>Systems, access, rules of engagement, and what “done” means — in writing.</p></div>
         <div class="step"><div class="step-n">2</div><h3>Triage</h3><p>Validate findings. Separate real risk from scanner noise.</p></div>
-        <div class="step"><div class="step-n">3</div><h3>Prioritize</h3><p>Ranked fix list with owner, effort and evidence.</p></div>
-        <div class="step"><div class="step-n">4</div><h3>Fix &amp; retest</h3><p>Verify closures. Leave a checklist your team keeps.</p></div>
+        <div class="step"><div class="step-n">3</div><h3>Prioritize</h3><p>Order by risk, owner and effort.</p></div>
+        <div class="step"><div class="step-n">4</div><h3>Confirm</h3><p>Confirm each fix and leave a reusable checklist.</p></div>
       </div>
     </div>
   </section>
@@ -595,7 +595,7 @@ footer{padding:44px 0 48px}
       <h2>Built on trust, not claims</h2>
       <div class="grid">
         <div class="card"><h3>Authorized testing only</h3><p>Written scope before any active testing.</p></div>
-        <div class="card"><h3>Evidence with every finding</h3><p>Reproduction, impact, practical fix.</p></div>
+        <div class="card"><h3>No black-box reports</h3><p>Reproduction, impact, practical fix.</p></div>
         <div class="card"><h3>Your data stays yours</h3><p>Agreed handling, retention and deletion.</p></div>
         <div class="card"><h3>Plain language</h3><p>Executives get risk, developers get exact fixes.</p></div>
       </div>
@@ -621,7 +621,7 @@ footer{padding:44px 0 48px}
         <p>Where a finding points at a deeper design issue, the fix moves up a level: trust boundaries are redrawn, abuse cases are modeled, and the modernization work — cloud migration, API redesign, platform consolidation — is sequenced so security improves as the system changes, instead of being bolted on afterward.</p>
         <h3>Prove closure, then keep it closed</h3>
         <p>A finding is not closed because a ticket says so. After remediation, the original issue is retested and the result recorded, so leadership and auditors see verified closure rather than assumed progress. The same ranked queue then becomes the baseline for the next release, the next scan and the next review.</p>
-        <p>That is the operating model behind every Xpedite engagement: <strong>findings in, ranked fixes out, closure proven</strong> — for teams building and modernizing software in government, aviation, healthcare and beyond.</p>
+        <p>That is the operating model behind every Xpedite engagement: <strong>Less noise. Clearer priorities. Fixes that hold.</strong> — for teams building and modernizing software in government, aviation, healthcare and beyond.</p>
         <a class="btn btn-primary" href="#contact">Start a project</a>
       </article>
     </div>

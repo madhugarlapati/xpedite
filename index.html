@@ -13,71 +13,124 @@
 (function(){try{var p=localStorage.getItem('xpedite-theme');if(!p){var m=document.cookie.match(/(?:^|; )xpedite-theme=([^;]*)/);p=m?decodeURIComponent(m[1]):null;}if(p!=='light'&&p!=='dark')p='system';var d=p==='dark'||(p==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var e=document.documentElement;e.dataset.theme=d?'dark':'light';e.dataset.themePref=p;e.style.colorScheme=d?'dark':'light';}catch(_){}})();
 </script>
 <style>
-/* Pure C terminal home (Madhu Dec 22, 2026). Light is truly light
-   (white surfaces, navy ink; terminal + contact stay dark accents),
-   Dark is the full terminal navy. Madhu Dec 22: Light/Dark barely
-   differed when Light was navy too — never again. */
-:root{--nav-max:1160px;--nav-pad:24px;color-scheme:light;--navy:#0b2a4a;--navy2:#0b2a4a;--blue:#0284c7;--blue-d:#0369a1;--sky:#0284c7;--ink:#1e293b;--muted:#52657a;--line:#d3e0ee;--bg:#f7fafc;--bg2:#eef4fa;--card:#ffffff;--heading:#0a2540;--body2:#334155;--tagbg:#e0f2fe;--pillbg:#ffffff;--mono:ui-monospace,Menlo,Consolas,"SF Mono",monospace;--green:#16a34a;--amber:#b45309;--red:#dc2626}
+/* Preview 3 home (Madhu picked Dec 22, 2026): CloudNine-structured
+   original design — slim announcement bar, white/light contained
+   header (1320px), full-bleed blue orbit hero, sector/standards
+   trust band, contained body (1320px), filled triage terminal,
+   services 3x2. Wide desktop: bands span, content never stretches
+   edge to edge. Light is truly light; Dark is terminal navy. */
+:root{--nav-max:1320px;--nav-pad:40px;color-scheme:light;--navy:#0b2a4a;--navy2:#0b2a4a;--blue:#0284c7;--blue-d:#0369a1;--sky:#0284c7;--ink:#1e293b;--muted:#52657a;--line:#d3e0ee;--bg:#ffffff;--bg2:#f2f8fc;--card:#ffffff;--heading:#0a2540;--body2:#334155;--tagbg:#e0f2fe;--pillbg:#ffffff;--mono:ui-monospace,Menlo,Consolas,"SF Mono",monospace;--green:#16a34a;--amber:#b45309;--red:#dc2626}
 :root[data-theme="dark"]{color-scheme:dark;--navy:#030a14;--navy2:#0b2a4a;--blue:#38bdf8;--blue-d:#7dd3fc;--sky:#38bdf8;--ink:#e2e8f0;--muted:#9fb3c8;--line:#16405f;--bg:#030a14;--bg2:#050f1d;--card:#07182e;--heading:#ffffff;--body2:#c3d2e4;--tagbg:#0a2138;--pillbg:#0a2138;--green:#4ade80;--amber:#facc15;--red:#f87171}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--blue-d);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:var(--nav-max);margin:0 auto;padding:14px var(--nav-pad)}
-.logo{display:flex;align-items:center;gap:14px;color:#fff}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.announce{background:#0284c7;color:#fff;text-align:center;padding:8px 16px;font-size:12.5px;font-weight:800;letter-spacing:.13em}
+.announce a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:var(--nav-max);margin:0 auto;padding:16px var(--nav-pad)}
+.logo{display:flex;align-items:center;gap:12px;color:var(--heading);flex:none}
 .logo:hover{text-decoration:none}
-.mark{width:56px;height:56px;flex:0 0 56px}
-.logo b{font-size:27px;letter-spacing:1.2px;line-height:1;display:block;color:#fff}
-.logo small{display:block;font-size:12px;letter-spacing:5.2px;color:#7dd3fc;font-weight:800;margin-top:4px}
-.nav nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
-.nav nav a{color:#dbe7f3;font-size:15px;font-weight:600;padding:8px 12px;border-radius:7px}
-.nav nav a:hover{color:#fff;text-decoration:none;background:rgba(255,255,255,.12)}
-.cta-top{background:var(--blue);color:#062033 !important;font-weight:800;padding:10px 18px !important}
-.cta-top:hover{background:#7dd3fc}
-.menu-toggle{display:none;background:transparent;border:1.5px solid rgba(255,255,255,.45);border-radius:8px;padding:10px 11px;cursor:pointer;flex:0 0 auto}
-.menu-toggle span{display:block;width:22px;height:2px;background:#fff;margin:5px 0;border-radius:1px}
+.mark{width:46px;height:46px;flex:0 0 46px}
+.logo b{font-size:21px;letter-spacing:1px;line-height:1.15;display:block;color:var(--heading)}
+.logo small{display:block;font-size:10.5px;letter-spacing:3.6px;color:var(--blue);font-weight:800;margin-top:2px}
+.nav nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.nav nav a{color:var(--body2);font-size:15px;font-weight:600;padding:9px 11px;border-radius:7px;white-space:nowrap}
+.nav nav a:hover{color:var(--blue-d);text-decoration:none;background:var(--tagbg)}
+.nav nav a.login-btn{border:1.5px solid var(--blue);color:var(--blue-d);padding:9px 18px;border-radius:8px;margin-left:10px}
+.nav nav a.login-btn:hover{background:var(--tagbg)}
+.cta-top{background:#0369a1;color:#fff !important;font-weight:800;padding:11px 20px !important;border-radius:8px;margin-left:8px}
+.cta-top:hover{background:#0284c7 !important}
+.menu-toggle{display:none;background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:10px 11px;cursor:pointer;flex:0 0 auto}
+.menu-toggle span{display:block;width:22px;height:2px;background:var(--heading);margin:5px 0;border-radius:1px}
 .menu-toggle span:first-child{margin-top:0}
 .menu-toggle span:last-child{margin-bottom:0}
-.hero{background:linear-gradient(180deg,var(--bg) 0%,#07182e 58%,#0a2138 100%);color:#fff;padding:84px 0 0;border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(36px,6.4vw,62px);line-height:1.05;margin:0 0 18px;letter-spacing:-1.4px;max-width:860px}
-.hero h1 em{font-style:normal;color:var(--sky)}
-.hero p.lede{font-size:clamp(17px,2.6vw,21px);color:#d7e3f2;max-width:760px;margin:0 0 10px}
-.hero p.sub{color:#9fb3c8;max-width:760px;margin:0 0 30px}
+/* Full-bleed blue gradient hero, orbit decoration (Preview 3) */
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;background:radial-gradient(900px 480px at 85% -20%,rgba(56,189,248,.45),transparent 62%),radial-gradient(760px 520px at -10% 115%,rgba(2,132,199,.5),transparent 60%),linear-gradient(112deg,#041e3a 0%,#075985 52%,#0b7ab8 100%)}
+:root[data-theme="dark"] .hero{background:linear-gradient(100deg,#04182e 0%,#083a63 52%,#0f5a8c 100%)}
+.orbits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;z-index:2;text-align:center;padding:96px 40px 104px;max-width:1360px;margin:0 auto}
+.hero .kicker{color:#bae6fd;font-family:var(--mono);letter-spacing:.24em;font-size:13px;margin:0 0 24px;text-shadow:0 1px 10px rgba(4,24,43,.6)}
+.hero .kicker::before{color:#7dd3fc}
+.hero-rule{height:1px;background:rgba(255,255,255,.75);max-width:1120px;margin:0 auto}
+.hero h1{font-size:clamp(36px,4.4vw,60px);line-height:1.16;margin:26px auto;letter-spacing:.015em;max-width:1120px;font-weight:800;text-transform:uppercase;text-shadow:0 3px 26px rgba(4,24,43,.45)}
+.hero h1 em{font-style:normal;color:#7dd3fc}
+.hero p.lede{font-size:20px;line-height:1.6;color:#e8f4fd;max-width:760px;margin:28px auto 0;text-shadow:0 1px 14px rgba(4,24,43,.65)}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btns{flex-direction:column;align-items:center;gap:8px;margin-top:40px}
 .btn{display:inline-block;padding:14px 24px;border-radius:9px;font-weight:700;font-size:15.5px}
-.btn-primary{background:var(--blue);color:#062033;font-weight:800}
-.btn-primary:hover{background:#7dd3fc;text-decoration:none}
+.btn-primary{background:#0284c7;color:#fff;font-weight:800}
+.btn-primary:hover{background:#0369a1;text-decoration:none}
+.hero .btn-primary{min-height:58px;padding:15px 44px;border-radius:999px;font-size:17.5px;background:linear-gradient(180deg,#38bdf8,#0284c7);box-shadow:0 14px 34px rgba(2,60,100,.5)}
+.hero .btn-primary:hover{background:linear-gradient(180deg,#7dd3fc,#0284c7)}
 .btn-ghost{border:1.5px solid var(--sky);color:#bae6fd}
 .btn-ghost:hover{background:rgba(255,255,255,.08);text-decoration:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden;margin:44px 0 0}
-.stat{background:rgba(10,37,64,.72);padding:22px 24px}
-.stat b{display:block;color:#fff;font-size:30px;line-height:1.1;letter-spacing:-.5px}
-.stat span{color:#b8c7dd;font-size:14px}
-.hero-logos{padding:28px 0 30px;border-top:1px solid rgba(255,255,255,.14);margin-top:44px}
-.hero-logos p{margin:0 0 14px;color:#9fb3c8;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
-.logos{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
-.logos span{color:#dbe7f3;font-weight:700;font-size:16px;letter-spacing:.2px;opacity:.92}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding-bottom:64px}
-.term{background:#07182e;border:1px solid #1e4a6e;border-radius:16px;overflow:hidden}.termbar{background:#0b2a4a;padding:10px 14px;color:#7dd3fc;font-size:13px}.term pre{margin:0;padding:18px;font:13.5px/1.65 ui-monospace,Menlo,Consolas,monospace;color:#cbd5e1;white-space:pre-wrap}.term .k{color:#38bdf8}.term .g{color:#4ade80}.term .y{color:#facc15}.term .r{color:#f87171}
-.pill-row.hero-pills{margin-top:24px}.hero-pills .pill{background:transparent;border-color:#1e4a6e;color:#a8bdd2}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero .btn-ghost{border:0;color:#e0f2fe;font-size:14.5px;padding:10px 14px;text-decoration:underline;text-underline-offset:4px}
+.pill-row.hero-pills{margin-top:26px;justify-content:center}
+.hero-pills .pill{background:rgba(4,32,56,.42);border-color:rgba(186,230,253,.55);color:#e0f2fe}
+/* Trust band: sectors & standards only, no client names/logos */
+.trust-band{background:linear-gradient(90deg,#0369a1,#0284c7 55%,#0ea5e9);color:#fff}
+.trust-in{max-width:1360px;margin:0 auto;padding:34px 40px;display:flex;align-items:center;justify-content:center;gap:26px 48px;flex-wrap:wrap;text-align:center}
+.trust-label{margin:0;font-size:14px;line-height:1.45;color:#bae6fd;max-width:190px;text-align:left;font-weight:600}
+.trust-items{display:flex;align-items:center;gap:22px 52px;flex-wrap:wrap;justify-content:center}
+.trust-items span{font-size:21px;color:#fff;white-space:nowrap}
+.t-gov{font-weight:800;letter-spacing:.14em}.t-av{font-weight:600;letter-spacing:.04em;font-style:italic}.t-health{font-weight:750}.t-owasp{font-weight:800;letter-spacing:.2em}.t-nist{font-weight:800;letter-spacing:.3em}
+/* Triage showcase: text + filled terminal, contained */
+.showcase-grid{display:grid;grid-template-columns:36fr 64fr;gap:48px;align-items:center}
+.standards-pill{display:inline-flex;align-items:center;gap:10px;margin-top:26px;border:1px solid var(--line);border-radius:999px;padding:11px 20px;background:var(--bg2);font-size:14px;color:var(--muted);font-weight:600}
+.standards-pill b{color:var(--heading)}
+.standards-pill .shield{color:var(--blue);font-weight:800}
+.term{background:#071d33;border:1px solid #17507e;border-radius:14px;overflow:hidden;box-shadow:0 26px 60px rgba(6,38,63,.28);min-width:0;color:#eef6ff;text-align:left}
+.termbar{display:flex;align-items:center;gap:8px;background:#0b2c4c;padding:12px 16px;border-bottom:1px solid #17507e;color:#7dd3fc;font:600 13px var(--mono)}
+.term-dot{width:10px;height:10px;border-radius:50%;background:#2f6ea3;flex:none}
+.term-dot:first-child{background:#38bdf8}
+.term-badge{margin-left:auto;flex:none;font:700 10.5px var(--mono);letter-spacing:.12em;color:#6ee7b7;border:1px solid rgba(110,231,183,.45);padding:4px 9px;border-radius:999px}
+.term-body{padding:18px 18px 16px;font-family:var(--mono)}
+.term-cmd{font-size:13.5px;color:#dbeafe;margin:0 0 4px}
+.term-cmd .prompt{color:#38bdf8;font-weight:700}
+.term-note{font-size:11.5px;color:#7d9dbd;margin:0 0 14px}
+.triage-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.triage-filters button{min-height:36px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;background:transparent;border:1px solid #1d4a73;color:#a9c8e4;cursor:pointer;font-family:inherit}
+.triage-filters button[aria-pressed="true"]{background:#38bdf8;border-color:#38bdf8;color:#04263d}
+.triage-row{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:9px;min-width:0}
+.triage-row:nth-child(odd){background:rgba(11,44,76,.55)}
+.triage-row[hidden]{display:none}
+.sev{flex:none;width:74px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.1em;padding:5px 0;border-radius:6px}
+.sev-crit{background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(244,63,94,.5)}
+.sev-high{background:rgba(251,146,60,.16);color:#fdba74;border:1px solid rgba(251,146,60,.5)}
+.sev-med{background:rgba(250,204,21,.13);color:#fde047;border:1px solid rgba(250,204,21,.45)}
+.sev-noise{background:rgba(148,163,184,.14);color:#b6c6d8;border:1px solid rgba(148,163,184,.4)}
+.triage-main{min-width:0;flex:1}
+.triage-title{font-size:13.5px;color:#eef6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.triage-meta{font-size:11.5px;color:#7d9dbd;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.triage-action{flex:none;font-size:12px;font-weight:700;color:#7dd3fc;white-space:nowrap}
+.triage-action.dim{color:#8aa6c0;font-weight:600}
+.pipeline{margin-top:16px;border-top:1px solid #123a5f;padding-top:14px}
+.pipeline h3{margin:0 0 10px;font-size:11px;letter-spacing:.18em;color:#7d9dbd;font-weight:700}
+.bar-row{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;margin-top:8px}
+.bar-row span{font-size:11.5px;color:#a9c8e4}
+.bar{height:7px;border-radius:99px;background:#0b2c4c;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0284c7,#38bdf8)}
+.bar i.green{background:linear-gradient(90deg,#059669,#34d399)}
+.term-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid #123a5f;font-size:12px;color:#a9c8e4}
+.term-foot b{color:#34d399;font-weight:700}
 .hero-img{width:100%;height:340px;object-fit:cover;border-radius:16px;margin-top:36px;display:block;border:1px solid rgba(255,255,255,.22)}
-.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .ind-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .ind-card img{width:100%;height:190px;object-fit:cover;display:block}
 .ind-card div{padding:20px 22px}
 .ind-card h3{margin:0 0 6px;color:var(--heading);font-size:19px}
 .ind-card p{margin:0;color:var(--muted);font-size:15px}
 .ind-card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--blue-d);background:var(--tagbg);border-radius:999px;padding:3px 10px;margin-bottom:10px}
-section{padding:76px 0}
+section{padding:84px 0}
 section.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-section h2{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 10px;color:var(--heading);letter-spacing:-.8px}
+section h2{font-size:clamp(32px,3.4vw,46px);line-height:1.15;margin:0 0 10px;color:var(--heading);letter-spacing:-.8px}
 .kicker{color:var(--blue-d);font-weight:800;text-transform:uppercase;letter-spacing:1.6px;font-size:12px;margin:0 0 10px}
 .section-intro{color:var(--muted);max-width:760px;margin:0 0 36px;font-size:17.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#trust .grid{grid-template-columns:repeat(4,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 1px 2px rgba(15,30,51,.04)}
 .card:hover{border-color:var(--blue)}
 .card .num{font-size:13px;font-weight:800;color:var(--blue-d);letter-spacing:1.4px}
@@ -107,7 +160,7 @@ section h2{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 10px;color
 .more-item p{margin:0;color:var(--body2);font-size:15px}
 .pill-row{display:flex;gap:8px;flex-wrap:wrap}
 .pill{background:var(--pillbg);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;color:var(--body2)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
 .step-n{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:14px}
 .step h3{margin:0 0 6px;color:var(--heading);font-size:18px}
@@ -130,28 +183,72 @@ footer b{color:#fff}
 .settings-toggle[hidden]{display:none}
 .icon-actions{display:inline-flex;align-items:center;gap:2px;margin-left:8px}
 .icon-actions[hidden]{display:none}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:#dbe7f3;cursor:pointer;font-family:inherit}
-.icon-btn:hover{color:#fff;background:rgba(255,255,255,.12)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--body2);cursor:pointer;font-family:inherit}
+.icon-btn:hover{color:var(--blue-d);background:var(--tagbg)}
 .avatar-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:4px;border:0;border-radius:50%;background:var(--blue);color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
-.avatar-panel{position:absolute;top:100%;right:max(var(--nav-pad),calc((100% - var(--nav-max))/2 + var(--nav-pad)));min-width:260px;background:var(--navy);border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.4);padding:14px 18px;z-index:21;display:none;color:#dbe7f3}
+.avatar-panel{position:absolute;top:100%;right:max(var(--nav-pad),calc((100% - var(--nav-max))/2 + var(--nav-pad)));min-width:260px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.25);padding:14px 18px;z-index:21;display:none;color:var(--body2)}
 .avatar-panel.open{display:block}
-.avatar-panel .panel-link{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#dbe7f3;font-size:15px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;font-family:inherit}
-.avatar-panel .panel-link:hover{background:rgba(255,255,255,.12);color:#fff}
-.avatar-name{margin:2px 0 0;color:#fff;font-size:16px;font-weight:700}
-.avatar-email{margin:0 0 8px;color:#9fb3c8;font-size:14px;overflow-wrap:anywhere}
-.settings-toggle{background:transparent;border:0;color:#dbe7f3;font-size:15px;font-weight:600;padding:8px 12px;border-radius:7px;cursor:pointer;font-family:inherit}
-.settings-toggle:hover{color:#fff;background:rgba(255,255,255,.12)}
-.settings-panel{position:absolute;top:100%;right:max(var(--nav-pad),calc((100% - var(--nav-max))/2 + var(--nav-pad)));min-width:280px;background:var(--navy);border:1px solid rgba(255,255,255,.16);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.4);padding:14px 18px;z-index:21;display:none}
+.avatar-panel .panel-link{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:var(--body2);font-size:15px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;font-family:inherit}
+.avatar-panel .panel-link:hover{background:var(--tagbg);color:var(--blue-d)}
+.avatar-name{margin:2px 0 0;color:var(--heading);font-size:16px;font-weight:700}
+.avatar-email{margin:0 0 8px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.settings-toggle{background:transparent;border:0;color:var(--body2);font-size:15px;font-weight:600;padding:8px 12px;border-radius:7px;cursor:pointer;font-family:inherit}
+.settings-toggle:hover{color:var(--blue-d);background:var(--tagbg)}
+.settings-panel{position:absolute;top:100%;right:max(var(--nav-pad),calc((100% - var(--nav-max))/2 + var(--nav-pad)));min-width:280px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 16px 32px rgba(7,26,46,.25);padding:14px 18px;z-index:21;display:none}
 .settings-panel.open{display:block}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0}
-.setting-label{color:#dbe7f3;font-size:15px;font-weight:600}
-.theme-switch{display:inline-flex;gap:2px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:2px}
-.theme-switch button{background:transparent;border:0;color:#dbe7f3;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
-.theme-switch button:hover{color:#fff}
+.setting-label{color:var(--body2);font-size:15px;font-weight:600}
+.theme-switch{display:inline-flex;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:2px}
+.theme-switch button{background:transparent;border:0;color:var(--body2);font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
+.theme-switch button:hover{color:var(--blue-d)}
 .theme-switch button.on{background:var(--blue);color:#fff}
-@media(max-width:680px){.settings-panel{left:0;right:0;border-radius:0}.nav.open nav .settings-toggle{padding:11px 12px;font-size:16px;text-align:left}}
-@media(max-width:680px){.nav{position:relative}.menu-toggle{display:block}.nav nav{display:none}.nav.open nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--navy);padding:10px 24px 18px;gap:2px;border-top:1px solid rgba(255,255,255,.14);box-shadow:0 12px 24px rgba(7,26,46,.35)}.nav.open nav a{padding:11px 12px;font-size:16px}.nav.open nav a.cta-top{margin-top:8px;text-align:center}section{padding:56px 0}.hero{padding-top:60px}.contact-box{padding:32px 24px}.case-row,.more-item{grid-template-columns:1fr;gap:4px}}
-/* Pure C: terminal motifs in every section (Dec 22, 2026). */
+@media(max-width:1080px){.nav nav a{font-size:14px;padding:9px 7px}.showcase-grid{gap:32px}}
+@media(max-width:920px){
+.wrap{padding:0 24px}
+.nav{padding:14px 24px}
+.nav nav{display:none}
+.menu-toggle{display:block}
+.nav{position:relative}
+.nav.open nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--card);padding:10px 24px 18px;gap:2px;border-top:1px solid var(--line);box-shadow:0 12px 24px rgba(7,26,46,.2)}
+.nav.open nav a{padding:11px 12px;font-size:16px}
+.nav.open nav a.login-btn{margin:8px 0 0;text-align:center}
+.nav.open nav a.cta-top{margin:8px 0 0;text-align:center}
+.nav.open .icon-actions{padding:6px 4px}
+.settings-panel,.avatar-panel{left:0;right:0;border-radius:0}
+.hero-in{padding:72px 24px 84px}
+.trust-in{padding:30px 24px}
+.trust-label{max-width:none;text-align:center}
+.showcase-grid{grid-template-columns:1fr;gap:36px}
+.grid,#trust .grid,.ind-grid{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:repeat(2,1fr)}
+section{padding:64px 0}
+}
+@media(max-width:600px){
+.wrap{padding:0 18px}
+.nav{padding:12px 18px}
+.logo b{font-size:17px}
+.logo small{font-size:9px;letter-spacing:2.6px}
+.mark{width:38px;height:38px;flex-basis:38px}
+.announce{font-size:11px;letter-spacing:.08em}
+.hero-in{padding:60px 18px 72px}
+.hero h1{font-size:33px}
+.hero p.lede{font-size:17.5px}
+.hero .btn-primary{width:100%;padding-left:20px;padding-right:20px;text-align:center}
+.grid,#trust .grid,.ind-grid,.steps{grid-template-columns:1fr}
+.trust-items{gap:16px 30px}
+.trust-items span{font-size:18px}
+.triage-row{flex-wrap:wrap;row-gap:4px}
+.triage-main{flex:1 1 calc(100% - 90px)}
+.triage-title,.triage-meta{white-space:normal}
+.triage-action{margin-left:86px}
+.bar-row{grid-template-columns:104px 1fr}
+.term-badge{display:none}
+.contact-box{padding:32px 24px}
+.case-row,.more-item{grid-template-columns:1fr;gap:4px}
+section{padding:56px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Contained sections: terminal motifs, Preview 3 (Dec 22, 2026). */
 ::selection{background:#0e4a73;color:#fff}
 a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .kicker{font-family:var(--mono);color:var(--sky);letter-spacing:.18em}
@@ -172,27 +269,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset
 .ind-card img{filter:saturate(.8) brightness(.88)}
 footer{background:#030a14;border-top:1px solid var(--line);font-family:var(--mono);font-size:13px}
 footer a{color:#7dd3fc}
-.avatar-btn{background:var(--sky);color:#062033}
-.theme-switch button.on{background:var(--sky);color:#062033}
-/* Light theme: truly light surfaces (Dec 22, 2026). Navy header,
-   terminal and contact box stay as dark accents only. */
+.avatar-btn{background:#0284c7;color:#fff}
+.theme-switch button.on{background:#0284c7;color:#fff}
+/* Light theme: truly light surfaces (Dec 22, 2026). White
+   header/body/cards; blue hero, terminal and contact box are
+   the dark accents. Dark theme keeps terminal navy surfaces. */
 :root[data-theme="light"] ::selection{background:#bae6fd;color:#0a2540}
-:root[data-theme="light"] .hero{background:linear-gradient(180deg,#ffffff 0%,#e0f2fe 100%);color:var(--heading)}
-:root[data-theme="light"] .hero p.lede{color:#334155}
-:root[data-theme="light"] .hero p.sub{color:var(--muted)}
-:root[data-theme="light"] .btn-primary,:root[data-theme="light"] .cta-top{background:var(--blue);color:#fff !important}
-:root[data-theme="light"] .btn-primary:hover,:root[data-theme="light"] .cta-top:hover{background:#0369a1}
-:root[data-theme="light"] .btn-ghost{border-color:var(--blue);color:var(--blue-d)}
-:root[data-theme="light"] .btn-ghost:hover{background:rgba(2,132,199,.08)}
-:root[data-theme="light"] .hero-pills .pill{border-color:var(--line);color:var(--muted)}
-:root[data-theme="light"] .stats{background:var(--line);border-color:var(--line)}
-:root[data-theme="light"] .stat{background:#ffffff}
-:root[data-theme="light"] .stat b{color:var(--heading)}
-:root[data-theme="light"] .stat span{color:var(--muted)}
-:root[data-theme="light"] .hero-logos{border-top-color:var(--line)}
-:root[data-theme="light"] .hero-logos p{color:var(--muted)}
-:root[data-theme="light"] .logos span{color:#334155}
-:root[data-theme="light"] .card,:root[data-theme="light"] .org,:root[data-theme="light"] .project,:root[data-theme="light"] .case,:root[data-theme="light"] .step,:root[data-theme="light"] .ind-card{background:linear-gradient(180deg,#ffffff,#f7fafc);box-shadow:0 1px 2px rgba(15,30,51,.06),0 10px 28px rgba(15,30,51,.06)}
+:root[data-theme="light"] .card,:root[data-theme="light"] .org,:root[data-theme="light"] .project,:root[data-theme="light"] .case,:root[data-theme="light"] .step,:root[data-theme="light"] .ind-card{background:linear-gradient(180deg,#ffffff,#f7fafc);box-shadow:0 6px 22px rgba(6,38,63,.06)}
 :root[data-theme="light"] .card .tag,:root[data-theme="light"] .ind-card .tag{color:var(--blue-d)}
 :root[data-theme="light"] .org .meta,:root[data-theme="light"] .project .meta,:root[data-theme="light"] .more-item .who{color:var(--blue-d)}
 :root[data-theme="light"] .step-n{background:var(--navy);color:#fff}
@@ -201,30 +284,52 @@ footer a{color:#7dd3fc}
 :root[data-theme="light"] footer{background:#eef4fa;color:var(--muted)}
 :root[data-theme="light"] footer b{color:var(--heading)}
 :root[data-theme="light"] footer a{color:var(--blue-d)}
-:root[data-theme="light"] .avatar-btn{background:var(--blue);color:#fff}
-:root[data-theme="light"] .theme-switch button.on{background:var(--sky);color:#fff}
-/* Wide desktop full-bleed span (Madhu Dec 22, 2026, CloudNine
-   comparison): bands already span edge to edge; content was
-   capped leaving huge margins on wide monitors. Madhu:
-   full-bleed end to end — no cap, 48px gutters, text
-   measures stay capped for readability. */
+/* Preview 3 intro + evidence packet */
+.intro-in{max-width:1020px}
+.intro-in p{margin:0 0 20px;font-size:clamp(17px,1.4vw,19.5px);line-height:1.68;color:var(--body2)}
+.intro-in p strong{color:var(--heading)}
+.intro-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.intro-actions .btn-outline{background:transparent;color:var(--blue-d);border:1px solid #9fc6de}
+.pill-row{display:flex;justify-content:center;padding:44px 0 4px}
+.packet-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:72px}
+.packet{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.packet-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.packet-head h3{margin:0;font-size:19px;color:var(--heading)}
+.packet-head span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.packet-rows{list-style:none;margin:0;padding:0}
+.packet-rows li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.packet-rows li:last-child{border-bottom:none}
+.packet-rows .k{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-d);padding-top:2px}
+.packet-rows .v{font-size:15.5px;line-height:1.6;color:var(--body2)}
+.packet-rows .v b{color:var(--heading)}
+@media(max-width:920px){.packet-row{grid-template-columns:1fr;gap:36px}}
+@media(max-width:640px){.packet-rows li{grid-template-columns:1fr;gap:4px}.cta-row .btn-hero,.cta-row .cta-secondary{width:100%;justify-content:center}}
+/* Company article (Preview 3) */
+.company-article{max-width:980px}
+.company-article h2{font-size:clamp(32px,3.6vw,48px);line-height:1.16}
+.company-article-date{margin:20px 0 0;font-size:14.5px;color:var(--muted)}
+.company-article-rule{border:none;border-top:1px solid var(--line);margin:30px 0 36px}
+.company-article p{margin:0 0 24px;font-size:17.5px;line-height:1.78;color:var(--body2)}
+.company-article .dateline{font-weight:800;color:var(--heading)}
+.company-article p strong{color:var(--heading)}
+.company-article h3{margin:44px 0 16px;font-size:clamp(22px,2.2vw,28px);line-height:1.25;font-weight:800;color:var(--heading)}
+.company-article h4{margin:32px 0 10px;font-size:18.5px;font-weight:800;color:var(--heading)}
+.company-article .btn{margin-top:14px}
+@media(max-width:1180px){.nav nav a{font-size:13.5px;padding:9px 7px}}
+@media(max-width:640px){.article{grid-template-columns:1fr;gap:20px;padding:32px 0}.article:first-child{padding-top:0}.thumb{aspect-ratio:16/9}.article h3{font-size:23px}}
+/* Wide desktop (Preview 3, Madhu Dec 22, 2026): bands span
+   edge to edge, content stays contained — header 1320px,
+   body 1320px at every width. No edge-to-edge stretch. */
 @media(min-width:1440px){
-:root{--nav-max:100%;--nav-pad:48px}
-.wrap,.nav{max-width:none;padding-left:48px;padding-right:48px}
-.hero{padding-top:104px}
-.hero h1{font-size:72px;max-width:980px}
-.hero p.lede{font-size:22px;max-width:840px}
-.hero-grid{gap:56px;padding-bottom:80px}
-.hero-img{height:460px}
-section{padding:96px 0}
-section h2{font-size:44px}
-.grid,.ind-grid,.steps{gap:24px}
-.contact-box{padding:56px 52px}
-footer{padding:48px 0}
+.hero-in{padding-top:104px;padding-bottom:112px}
+section{padding:92px 0}
+.contact-box{padding:52px 48px}
+footer{padding:44px 0 48px}
 }
 </style>
 </head>
 <body>
+<div class="announce">APPSEC TRIAGE · SECURE CODE REVIEW · REMEDIATION &amp; RETEST</div>
 <header>
   <div class="nav">
     <a class="logo" href="#top" aria-label="Xpedite Systems Inc — home"><svg class="mark" viewBox="0 0 56 56" role="img" aria-label="Xpedite Systems logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect width="56" height="56" rx="12" fill="url(#lg)"/><path d="M15 14 L28 28 L15 42" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M41 14 L28 28 L41 42" fill="none" stroke="#0a2540" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><circle cx="28" cy="28" r="3.4" fill="#fff"/></svg><span><b>XPEDITE</b><small>SYSTEMS INC.</small></span></a>
@@ -235,7 +340,8 @@ footer{padding:48px 0}
       <a href="#appsec-tools">AppSec Tools</a>
       <a href="#selected-work">Selected work</a>
       <a href="#process">Process</a>
-      <a id="nav-login" href="https://auth.xpsysinc.com/login">Login</a>
+      <a href="#company">Company</a>
+      <a class="login-btn" id="nav-login" href="https://auth.xpsysinc.com/login">Login</a>
       <span class="icon-actions" id="nav-icons" hidden>
         <a class="icon-btn" href="https://auth.xpsysinc.com/welcome" title="Your apps" aria-label="Your apps"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="1.9"/><circle cx="12" cy="5" r="1.9"/><circle cx="19" cy="5" r="1.9"/><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/><circle cx="5" cy="19" r="1.9"/><circle cx="12" cy="19" r="1.9"/><circle cx="19" cy="19" r="1.9"/></svg></a>
         <button class="icon-btn settings-toggle" id="nav-preferences" type="button" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -260,25 +366,123 @@ footer{padding:48px 0}
 
 <main id="top">
   <div class="hero">
-    <div class="wrap"><div class="hero-grid"><div>
+    <svg class="orbits" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5">
+        <ellipse cx="120" cy="660" rx="520" ry="430"/>
+        <ellipse cx="120" cy="660" rx="360" ry="300"/>
+        <ellipse cx="1360" cy="-60" rx="620" ry="470"/>
+        <ellipse cx="1360" cy="-60" rx="430" ry="330"/>
+      </g>
+      <g fill="rgba(255,255,255,.75)">
+        <circle cx="38" cy="300" r="11"/><circle cx="150" cy="468" r="8"/>
+        <circle cx="205" cy="620" r="13"/><circle cx="905" cy="402" r="26" opacity=".55"/>
+        <circle cx="1428" cy="392" r="24" opacity=".6"/>
+      </g>
+    </svg>
+    <div class="hero-in">
       <p class="kicker">Application Security · Findings → Fixes</p>
+      <div class="hero-rule" aria-hidden="true"></div>
       <h1>Your scanner found 400 issues. <em>Which 12 matter?</em></h1>
+      <div class="hero-rule" aria-hidden="true"></div>
       <p class="lede">Xpedite AppSec triages findings, reviews the code behind them, and gives your team a ranked fix pipeline — with retest to prove closure.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="#contact">Triage my findings</a>
+        <a class="btn btn-primary" href="#triage">Triage my findings</a>
         <a class="btn btn-ghost" href="#services">See services</a>
       </div>
       <div class="pill-row hero-pills"><span class="pill">Web &amp; API security</span><span class="pill">Secure code review</span><span class="pill">Threat modeling</span><span class="pill">Cloud app security</span></div>
-    </div><div class="term" aria-label="Illustrative triage output"><div class="termbar">● ● ●&nbsp; xpedite-appsec — triage</div><pre><span class="k">$</span> triage --scope authorized
-<span class="y">!</span> duplicate / false-positive  → deprioritize
-<span class="r">●</span> broken access control       → fix first
-<span class="r">●</span> exposed secret in repo      → rotate now
-<span class="y">●</span> missing rate limit (auth)   → schedule
-<span class="g">✓</span> evidence on every finding
-<span class="g">✓</span> retest after fix — closure verified</pre></div></div></div>
+    </div>
   </div>
 
-  <section id="services">
+  <div class="trust-band" aria-label="Sectors and standards">
+    <div class="trust-in">
+      <p class="trust-label">Sectors &amp; standards we work to</p>
+      <div class="trust-items">
+        <span class="t-gov">Government</span>
+        <span class="t-av">Aviation</span>
+        <span class="t-health">Healthcare</span>
+        <span class="t-owasp">OWASP</span>
+        <span class="t-nist">NIST</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="intro">
+    <div class="wrap intro-in">
+      <p>You don&rsquo;t need a bigger scanner report. You need to know <strong>which findings an attacker can actually reach</strong>, what they put at risk, and what to fix first.</p>
+      <p>Xpedite validates scanner and pentest findings against your code and configuration, removes the noise, and ranks the rest by exploitability, business impact and fix effort &mdash; then works with your developers through remediation and retest.</p>
+      <div class="intro-actions">
+        <a class="btn" href="#triage">Triage my findings</a>
+        <a class="btn btn-outline" href="#services">See services</a>
+      </div>
+      <div class="pill-row">
+        <p class="standards-pill"><span aria-hidden="true">&#128737;</span> <span><b>OWASP</b> &middot; <b>NIST</b></span> <span>Standards we work to &mdash; findings ranked, evidence attached, closure retested</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="triage">
+    <div class="wrap">
+      <div class="showcase-grid">
+        <div>
+          <p class="kicker">Triage, ranked</p>
+          <h2>From scanner noise to a ranked fix queue.</h2>
+          <p class="section-intro" style="margin-bottom:0">Every finding validated, ranked by exploitability and business impact, and closed only when retest proves it.</p>
+          <p class="standards-pill"><span class="shield" aria-hidden="true">✓</span><span>Aligned to <b>OWASP</b> · <b>NIST</b> — evidence on every finding</span></p>
+        </div>
+        <div class="term" aria-label="Illustrative AppSec triage queue">
+          <div class="termbar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span>xpedite-appsec — triage</span><span class="term-badge">RANKED QUEUE</span></div>
+          <div class="term-body">
+            <p class="term-cmd"><span class="prompt">$</span> triage --scope authorized</p>
+            <p class="term-note">Illustrative queue — validated, ranked by exploitability and impact.</p>
+            <div class="triage-filters" role="group" aria-label="Filter findings by severity">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="crit" aria-pressed="false">Critical</button>
+              <button type="button" data-filter="high" aria-pressed="false">High</button>
+              <button type="button" data-filter="noise" aria-pressed="false">Noise removed</button>
+            </div>
+            <div id="triage-rows">
+              <div class="triage-row" data-sev="crit"><span class="sev sev-crit">CRITICAL</span><div class="triage-main"><div class="triage-title">Broken access control</div><div class="triage-meta">object-level check missing · account API</div></div><span class="triage-action">→ fix first</span></div>
+              <div class="triage-row" data-sev="crit"><span class="sev sev-crit">CRITICAL</span><div class="triage-main"><div class="triage-title">Exposed secret in repo</div><div class="triage-meta">credential in history · rotate + purge</div></div><span class="triage-action">→ rotate now</span></div>
+              <div class="triage-row" data-sev="high"><span class="sev sev-high">HIGH</span><div class="triage-main"><div class="triage-title">Missing rate limit (auth)</div><div class="triage-meta">login + reset endpoints · abuse case open</div></div><span class="triage-action">→ schedule</span></div>
+              <div class="triage-row" data-sev="high"><span class="sev sev-high">HIGH</span><div class="triage-main"><div class="triage-title">Sensitive data in API response</div><div class="triage-meta">fields beyond UI need · trim + authorize</div></div><span class="triage-action">→ schedule</span></div>
+              <div class="triage-row" data-sev="med"><span class="sev sev-med">MEDIUM</span><div class="triage-main"><div class="triage-title">Outdated dependency</div><div class="triage-meta">known CVE, no reachable path yet</div></div><span class="triage-action dim">→ plan upgrade</span></div>
+              <div class="triage-row" data-sev="noise"><span class="sev sev-noise">NOISE</span><div class="triage-main"><div class="triage-title">Duplicate / false-positive</div><div class="triage-meta">same root cause, scanner double-count</div></div><span class="triage-action dim">→ deprioritize</span></div>
+              <div class="triage-row" data-sev="noise"><span class="sev sev-noise">NOISE</span><div class="triage-main"><div class="triage-title">Info-level header note</div><div class="triage-meta">no exploit path in current config</div></div><span class="triage-action dim">→ deprioritize</span></div>
+            </div>
+            <div class="pipeline">
+              <h3>FIX PIPELINE</h3>
+              <div class="bar-row"><span>Validated</span><div class="bar"><i style="width:92%"></i></div></div>
+              <div class="bar-row"><span>Ranked</span><div class="bar"><i style="width:78%"></i></div></div>
+              <div class="bar-row"><span>In remediation</span><div class="bar"><i style="width:54%"></i></div></div>
+              <div class="bar-row"><span>Retest verified</span><div class="bar"><i class="green" style="width:36%"></i></div></div>
+            </div>
+            <div class="term-foot"><span><b>✓</b> evidence on every finding</span><span><b>✓</b> retest after fix — closure verified</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="packet-row">
+        <div class="packet">
+          <div class="packet-head"><h3>What lands on your desk</h3><span>Evidence packet</span></div>
+          <ul class="packet-rows">
+            <li><span class="k">Finding</span><span class="v"><b>What it is and where it lives</b> &mdash; endpoint, component and code reference, not just a scanner title.</span></li>
+            <li><span class="k">Evidence</span><span class="v">The request, response or code path that proves the issue is real and reachable.</span></li>
+            <li><span class="k">Impact</span><span class="v">What an attacker gains if it is exploited, stated in terms of your data and your users.</span></li>
+            <li><span class="k">Fix</span><span class="v">A concrete remediation your developers can implement, sized against the rest of the queue.</span></li>
+            <li><span class="k">Retest</span><span class="v"><b>Closure verified after the fix</b> &mdash; the finding closes on evidence, not on assumption.</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="kicker">&gt; Remediation &amp; retest</p>
+          <h2>Fixed with your developers. Closed with proof.</h2>
+          <p>Findings stall when the report ends and the questions start. Xpedite stays through the fix: reviewing the change, checking the surrounding code for the same pattern, and retesting the original issue before it is marked closed.</p>
+          <p>The result is a queue your team can defend &mdash; to leadership, to auditors, and to the next scanner run.</p>
+          <a class="btn" href="#services">See how it works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="alt">
     <div class="wrap">
       <p class="kicker">AppSec Services</p>
       <h2>Secure software, shipped confidently.</h2>
@@ -390,6 +594,31 @@ footer{padding:48px 0}
         <div class="card"><h3>Your data stays yours</h3><p>Agreed handling, retention and deletion.</p></div>
         <div class="card"><h3>Plain language</h3><p>Executives get risk, developers get exact fixes.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="company" class="alt">
+    <div class="wrap">
+      <article class="company-article">
+        <p class="kicker">Company</p>
+        <h2>AppSec-led architecture, remediation, and modernization</h2>
+        <p class="company-article-date">December 22, 2026</p>
+        <hr class="company-article-rule">
+        <p><span class="dateline">FOLSOM, CA —</span> Xpedite Systems Inc. works with product and platform teams that have more security findings than they have time to fix. The work starts with a simple question: which of these issues can an attacker actually reach, and what do they put at risk?</p>
+        <p>Most teams do not have a detection problem. Scanners, pentests and dependency tools produce findings faster than engineering can absorb them, and every item arrives wearing the same urgency. Without validation and ranking, the loudest finding wins the sprint — not the riskiest one.</p>
+        <p>Xpedite closes that gap by treating application security as an architecture and engineering discipline, not a reporting exercise. Findings are validated against the code and configuration behind them, ranked by exploitability and business impact, and carried through remediation and retest until closure is proven.</p>
+        <h3>Start with what is exploitable</h3>
+        <p>Triage comes first. Duplicate and false-positive findings are removed, reachable code paths are confirmed, and the remaining issues are ordered so the team fixes the exposures that matter before the ones that merely look severe on a dashboard.</p>
+        <h4>Evidence over severity scores</h4>
+        <p>Every ranked finding carries its evidence with it: the request or code path that proves it, the data or function it puts at risk, and the fix that closes it. A developer picking up the ticket should never have to guess why it is there.</p>
+        <h3>Fix in the code, not around it</h3>
+        <p>Remediation is where security programs usually stall, so Xpedite works alongside the developers making the change — reviewing authentication and authorization logic, input handling, secrets management and dependency choices in context, and checking the surrounding code for the same pattern before it ships again elsewhere.</p>
+        <p>Where a finding points at a deeper design issue, the fix moves up a level: trust boundaries are redrawn, abuse cases are modeled, and the modernization work — cloud migration, API redesign, platform consolidation — is sequenced so security improves as the system changes, instead of being bolted on afterward.</p>
+        <h3>Prove closure, then keep it closed</h3>
+        <p>A finding is not closed because a ticket says so. After remediation, the original issue is retested and the result recorded, so leadership and auditors see verified closure rather than assumed progress. The same ranked queue then becomes the baseline for the next release, the next scan and the next review.</p>
+        <p>That is the operating model behind every Xpedite engagement: <strong>findings in, ranked fixes out, closure proven</strong> — for teams building and modernizing software in government, aviation, healthcare and beyond.</p>
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+      </article>
     </div>
   </section>
 
@@ -525,6 +754,23 @@ footer{padding:48px 0}
     if((document.documentElement.dataset.themePref||'system')==='system')apply('system');
   });
 })();
+</script>
+<script>
+/* Triage terminal severity filters (Preview 3). */
+(function(){
+  var buttons=document.querySelectorAll('.triage-filters button');
+  var rows=document.querySelectorAll('#triage-rows .triage-row');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      buttons.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      rows.forEach(function(row){row.hidden=!(f==='all'||row.getAttribute('data-sev')===f);});
+    });
+  });
+})();
+</script>
+<script>
 </script>
 </body>
 </html>

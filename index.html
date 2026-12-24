@@ -79,7 +79,7 @@ header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px
 .t-gov{font-weight:800;letter-spacing:.14em}.t-av{font-weight:600;letter-spacing:.04em;font-style:italic}.t-health{font-weight:750}.t-owasp{font-weight:800;letter-spacing:.2em}.t-nist{font-weight:800;letter-spacing:.3em}
 /* Triage showcase: text + filled terminal, contained */
 .showcase-grid{display:grid;grid-template-columns:36fr 64fr;gap:48px;align-items:center}
-.standards-pill{display:inline-flex;align-items:center;gap:10px;margin-top:26px;border:1px solid var(--line);border-radius:999px;padding:11px 20px;background:var(--bg2);font-size:14px;color:var(--muted);font-weight:600}
+.standards-pill{display:inline-flex;align-items:center;gap:10px;margin:0;border:1px solid var(--line);border-radius:999px;padding:11px 20px;background:var(--bg2);font-size:14px;color:var(--muted);font-weight:600}
 .standards-pill b{color:var(--heading)}
 .standards-pill .shield{color:var(--blue);font-weight:800}
 .term{background:#071d33;border:1px solid #17507e;border-radius:14px;overflow:hidden;box-shadow:0 26px 60px rgba(6,38,63,.28);min-width:0;color:#eef6ff;text-align:left}
@@ -290,7 +290,8 @@ footer a{color:#7dd3fc}
 .intro-in p strong{color:var(--heading)}
 .intro-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .intro-actions .btn-outline{background:transparent;color:var(--blue-d);border:1px solid #9fc6de}
-.pill-row{display:flex;justify-content:center;padding:44px 0 4px}
+.pill-row{display:flex;justify-content:center;padding:24px 0 0}
+#intro{padding-bottom:36px}
 .packet-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:72px}
 .packet{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
 .packet-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--bg2)}
@@ -348,7 +349,7 @@ footer{padding:44px 0 48px}
         <button class="icon-btn settings-toggle" id="nav-preferences" type="button" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings-panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         <button class="avatar-btn" id="nav-avatar" type="button" title="Account" aria-label="Account" aria-expanded="false" aria-controls="avatar-panel">?</button>
       </span>
-      <a class="cta-top" href="#contact">Start a project</a>
+      <a class="cta-top" href="https://auth.xpsysinc.com/book">Start a project</a>
     </nav>
   </div>
   <div class="settings-panel" id="settings-panel">
@@ -368,13 +369,13 @@ footer{padding:44px 0 48px}
 <main id="top">
   <div class="hero">
     <svg class="orbits" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.5">
+      <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5">
         <ellipse cx="120" cy="660" rx="520" ry="430"/>
         <ellipse cx="120" cy="660" rx="360" ry="300"/>
         <ellipse cx="1360" cy="-60" rx="620" ry="470"/>
         <ellipse cx="1360" cy="-60" rx="430" ry="330"/>
       </g>
-      <g fill="rgba(255,255,255,.75)">
+      <g fill="rgba(255,255,255,.26)">
         <circle cx="38" cy="300" r="11"/><circle cx="150" cy="468" r="8"/>
         <circle cx="205" cy="620" r="13"/><circle cx="905" cy="402" r="26" opacity=".55"/>
         <circle cx="1428" cy="392" r="24" opacity=".6"/>
@@ -622,7 +623,7 @@ footer{padding:44px 0 48px}
         <h3>Prove closure, then keep it closed</h3>
         <p>A finding is not closed because a ticket says so. After remediation, the original issue is retested and the result recorded, so leadership and auditors see verified closure rather than assumed progress. The same ranked queue then becomes the baseline for the next release, the next scan and the next review.</p>
         <p>That is the operating model behind every Xpedite engagement: <strong>Less noise. Clearer priorities. Fixes that hold.</strong> — for teams building and modernizing software in government, aviation, healthcare and beyond.</p>
-        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-primary" href="https://auth.xpsysinc.com/book">Start a project</a>
       </article>
     </div>
   </section>
